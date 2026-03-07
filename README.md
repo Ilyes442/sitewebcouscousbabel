@@ -104,3 +104,8 @@ public/
   - rate limiting basique par IP
   - nettoyage de caracteres de controle (anti log injection)
   - reponses `Cache-Control: no-store`
+
+
+
+
+  Preview : https://tourmaline-gumption-e9c7ac.netlify.app
