@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ring-gold: rgba(215, 167, 62, 0.4);
+}
+
+* {
+  border-color: rgba(103, 77, 43, 0.2);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-cormorant), serif;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(184, 131, 58, 0.26), transparent 36%),
+    radial-gradient(circle at 90% 0%, rgba(150, 104, 46, 0.18), transparent 28%),
+    linear-gradient(165deg, #f0dec1 0%, #f6e7cf 44%, #fcf4e5 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-cinzel), serif;
+  letter-spacing: 0.02em;
+}
+
+.font-arabic,
+.font-arabic h1,
+.font-arabic h2,
+.font-arabic h3,
+.font-arabic h4,
+.font-arabic h5,
+.font-arabic h6,
+.font-arabic p,
+.font-arabic a,
+.font-arabic button,
+.font-arabic span,
+.font-arabic li {
+  font-family: var(--font-naskh), serif;
+  letter-spacing: 0;
+}
+
+.section-shell {
+  @apply rounded-3xl border border-gold/25 bg-cream/80 shadow-card backdrop-blur-sm;
+}
+
+.dark-shell {
+  @apply rounded-3xl border border-gold/30 bg-ink/95 text-sand shadow-luxe;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f7d58a 0%, #d7a73e 46%, #a66f2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ornamental-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("/motif-flower.svg");
+  background-size: 130px;
+  background-repeat: repeat;
+}
+
+.ring-gold {
+  box-shadow: 0 0 0 3px var(--ring-gold);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-card {
+  @apply rounded-2xl border border-gold/20 bg-white/75 shadow-card backdrop-blur-md;
+}
+
+::selection {
+  background: rgba(215, 167, 62, 0.35);
+  color: #120f0d;
+}

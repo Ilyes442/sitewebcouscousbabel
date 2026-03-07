@@ -1,0 +1,22 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B140F"/>
+      <stop offset="1" stop-color="#3E2B1E"/>
+    </linearGradient>
+    <linearGradient id="pastillaGrad" x1="500" y1="350" x2="1080" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5D58F"/>
+      <stop offset="1" stop-color="#BE7F3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg5)"/>
+  <ellipse cx="790" cy="570" rx="430" ry="220" fill="#23180F"/>
+  <ellipse cx="790" cy="550" rx="330" ry="170" fill="#A76D37"/>
+  <ellipse cx="790" cy="530" rx="290" ry="140" fill="url(#pastillaGrad)"/>
+  <path d="M550 530C620 470 952 450 1034 520C978 620 642 630 550 530Z" fill="#D79A52"/>
+  <path d="M600 532C660 486 930 474 988 524C935 596 664 602 600 532Z" fill="#F0C878"/>
+  <circle cx="705" cy="535" r="20" fill="#9D6A2D"/>
+  <circle cx="790" cy="522" r="22" fill="#9D6A2D"/>
+  <circle cx="875" cy="540" r="20" fill="#9D6A2D"/>
+  <text x="88" y="930" fill="#F4DAA8" font-size="72" font-family="Georgia, serif">Pastilla Signature</text>
+</svg>

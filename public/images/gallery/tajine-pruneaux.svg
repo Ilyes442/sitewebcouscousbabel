@@ -1,0 +1,23 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F1510"/>
+      <stop offset="1" stop-color="#3C271E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg3)"/>
+  <ellipse cx="800" cy="570" rx="410" ry="220" fill="#2B1B13"/>
+  <ellipse cx="800" cy="550" rx="370" ry="186" fill="#B87335"/>
+  <ellipse cx="800" cy="520" rx="282" ry="126" fill="#C98545"/>
+  <path d="M615 470C683 376 920 360 1000 470C924 498 694 500 615 470Z" fill="#AF642E"/>
+  <circle cx="710" cy="510" r="44" fill="#562634"/>
+  <circle cx="775" cy="470" r="40" fill="#643248"/>
+  <circle cx="858" cy="482" r="42" fill="#5A2736"/>
+  <circle cx="932" cy="524" r="45" fill="#6D344A"/>
+  <circle cx="1030" cy="490" r="34" fill="#E6D093"/>
+  <circle cx="640" cy="540" r="32" fill="#E6D093"/>
+  <circle cx="910" cy="560" r="28" fill="#E8D59F"/>
+  <path d="M800 190L1020 470H580L800 190Z" fill="#8C4D22"/>
+  <path d="M800 245L958 468H642L800 245Z" fill="#B86E2E"/>
+  <text x="88" y="930" fill="#EFD7A2" font-size="72" font-family="Georgia, serif">Tajine Poulet Pruneaux</text>
+</svg>

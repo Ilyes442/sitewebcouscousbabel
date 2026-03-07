@@ -1,0 +1,25 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A1D12"/>
+      <stop offset="0.5" stop-color="#4A2C16"/>
+      <stop offset="1" stop-color="#1A130F"/>
+    </linearGradient>
+    <radialGradient id="plateGlow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 520) rotate(90) scale(360 460)">
+      <stop stop-color="#F2D08B"/>
+      <stop offset="1" stop-color="#B7802D"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg1)"/>
+  <circle cx="820" cy="520" r="360" fill="#111"/>
+  <circle cx="820" cy="520" r="330" fill="url(#plateGlow1)"/>
+  <ellipse cx="820" cy="530" rx="290" ry="190" fill="#EBC26A"/>
+  <ellipse cx="820" cy="555" rx="220" ry="120" fill="#C07636"/>
+  <circle cx="690" cy="505" r="56" fill="#A84E22"/>
+  <circle cx="772" cy="460" r="54" fill="#C5622D"/>
+  <circle cx="864" cy="470" r="58" fill="#A6411F"/>
+  <circle cx="946" cy="532" r="60" fill="#9E3A18"/>
+  <circle cx="740" cy="575" r="58" fill="#B86C2F"/>
+  <circle cx="866" cy="600" r="60" fill="#BC6B30"/>
+  <text x="80" y="930" fill="#F4D79C" font-size="74" font-family="Georgia, serif">Couscous Royal</text>
+</svg>
