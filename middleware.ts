@@ -20,7 +20,7 @@ const buildSecurityHeaders = (request: NextRequest) => {
   ];
 
   // Keep HTTPS-only upgrades in production once the app is behind TLS.
-  if (isProduction) {
+  if (isProduction && request.headers.get("x-forwarded-proto") === "https") {
     cspDirectives.push("upgrade-insecure-requests");
   }
 
@@ -110,7 +110,7 @@ export function middleware(request: NextRequest) {
       maxAge: 60 * 60 * 24 * 365,
       sameSite: "lax",
       httpOnly: true,
-      secure: isProduction
+      secure: isProduction && request.headers.get("x-forwarded-proto") === "https"
     });
   }
 
