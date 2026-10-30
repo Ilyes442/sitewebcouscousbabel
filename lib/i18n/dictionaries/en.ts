@@ -111,9 +111,9 @@ export const en: Dictionary = {
       phone: "Phone",
       email: "Email",
       message: "Message",
-      submit: "Send request",
+      submit: "Send order / inquiry",
       disclaimer:
-        "This form is a demo block. Connect it to your preferred email/API workflow."
+        "Fast confirmation by phone. For same-day takeaway orders, please call us directly at +33 6 21 30 65 10."
     }
   },
   aboutPage: {

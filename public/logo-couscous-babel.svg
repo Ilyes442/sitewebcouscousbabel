@@ -1,79 +1,54 @@
 ﻿<svg width="900" height="320" viewBox="0 0 900 320" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="ovalFill" x1="450" y1="22" x2="450" y2="290" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1B2248"/>
-      <stop offset="0.55" stop-color="#0E1330"/>
-      <stop offset="1" stop-color="#090B18"/>
+    <linearGradient id="badgeBg" x1="0" y1="0" x2="900" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A1512"/>
+      <stop offset="0.5" stop-color="#281F19"/>
+      <stop offset="1" stop-color="#120E0B"/>
     </linearGradient>
-    <linearGradient id="goldGrad" x1="450" y1="120" x2="450" y2="230" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F3D68C"/>
+    <linearGradient id="goldBorder" x1="150" y1="20" x2="750" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7DDA0"/>
+      <stop offset="0.5" stop-color="#D7A73E"/>
+      <stop offset="1" stop-color="#9E6E24"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="450" y1="70" x2="450" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF0D1"/>
       <stop offset="0.45" stop-color="#E3B64F"/>
-      <stop offset="1" stop-color="#B7842E"/>
+      <stop offset="1" stop-color="#B9842B"/>
     </linearGradient>
-    <radialGradient id="shine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 84) rotate(90) scale(72 260)">
-      <stop stop-color="white" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </radialGradient>
-    <g id="petal">
-      <ellipse cx="0" cy="-28" rx="7" ry="16" fill="#2A4A96"/>
-      <ellipse cx="0" cy="-28" rx="4" ry="10" fill="#D9AF45"/>
+    <g id="rosette">
+      <path d="M0 -34 L8 -10 L32 -14 L14 4 L28 24 L4 14 L-10 34 L-12 10 L-34 8 L-14 -6 L-24 -28 L-4 -14 Z" fill="url(#goldBorder)" opacity="0.9"/>
+      <circle r="10" fill="#1A1512" stroke="#F7DDA0" stroke-width="2.5"/>
+      <circle r="4" fill="#D7A73E"/>
     </g>
   </defs>
 
-  <g transform="translate(98 160)">
-    <circle r="52" fill="#F8F1DF" stroke="#E1C688" stroke-width="4"/>
-    <circle r="26" fill="#274994"/>
-    <circle r="10" fill="#E3B449"/>
-    <g>
-      <use href="#petal" transform="rotate(0)"/>
-      <use href="#petal" transform="rotate(30)"/>
-      <use href="#petal" transform="rotate(60)"/>
-      <use href="#petal" transform="rotate(90)"/>
-      <use href="#petal" transform="rotate(120)"/>
-      <use href="#petal" transform="rotate(150)"/>
-      <use href="#petal" transform="rotate(180)"/>
-      <use href="#petal" transform="rotate(210)"/>
-      <use href="#petal" transform="rotate(240)"/>
-      <use href="#petal" transform="rotate(270)"/>
-      <use href="#petal" transform="rotate(300)"/>
-      <use href="#petal" transform="rotate(330)"/>
-    </g>
-  </g>
+  <!-- Main Ornamental Frame -->
+  <rect x="24" y="18" width="852" height="284" rx="142" fill="url(#badgeBg)" stroke="url(#goldBorder)" stroke-width="5"/>
+  <rect x="38" y="32" width="824" height="256" rx="128" stroke="url(#goldBorder)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75"/>
 
-  <g transform="translate(802 160)">
-    <circle r="52" fill="#F8F1DF" stroke="#E1C688" stroke-width="4"/>
-    <circle r="26" fill="#274994"/>
-    <circle r="10" fill="#E3B449"/>
-    <g>
-      <use href="#petal" transform="rotate(0)"/>
-      <use href="#petal" transform="rotate(30)"/>
-      <use href="#petal" transform="rotate(60)"/>
-      <use href="#petal" transform="rotate(90)"/>
-      <use href="#petal" transform="rotate(120)"/>
-      <use href="#petal" transform="rotate(150)"/>
-      <use href="#petal" transform="rotate(180)"/>
-      <use href="#petal" transform="rotate(210)"/>
-      <use href="#petal" transform="rotate(240)"/>
-      <use href="#petal" transform="rotate(270)"/>
-      <use href="#petal" transform="rotate(300)"/>
-      <use href="#petal" transform="rotate(330)"/>
-    </g>
-  </g>
+  <!-- Left & Right Moroccan Rosettes -->
+  <use href="#rosette" transform="translate(116 160)"/>
+  <use href="#rosette" transform="translate(784 160)"/>
 
-  <ellipse cx="450" cy="160" rx="286" ry="132" fill="url(#ovalFill)" stroke="#111" stroke-width="6"/>
-  <ellipse cx="450" cy="160" rx="292" ry="138" stroke="#2C396E" stroke-width="4"/>
-  <ellipse cx="450" cy="160" rx="286" ry="132" fill="url(#shine)"/>
-
-  <text x="450" y="116" text-anchor="middle" fill="#F6F1E6" font-size="88" font-family="Georgia, 'Times New Roman', serif" font-style="italic">
-    Couscous
+  <!-- Top Arch Kicker -->
+  <text x="450" y="76" text-anchor="middle" fill="#E3B64F" font-size="20" font-family="Georgia, 'Times New Roman', serif" letter-spacing="8" font-weight="600">
+    MAISON ORIENTALE
   </text>
 
-  <text x="450" y="204" text-anchor="middle" fill="url(#goldGrad)" font-size="90" font-family="Verdana, Arial, sans-serif" font-weight="800" letter-spacing="4">
+  <!-- Primary Title -->
+  <text x="450" y="152" text-anchor="middle" fill="#FFF9EE" font-size="68" font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="4">
+    COUSCOUS
+  </text>
+
+  <!-- Gold Highlight Name -->
+  <text x="450" y="222" text-anchor="middle" fill="url(#goldText)" font-size="64" font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="12">
     BABEL
   </text>
 
-  <text x="450" y="238" text-anchor="middle" fill="#F5DFA2" font-size="24" font-family="Verdana, Arial, sans-serif" font-weight="700" letter-spacing="2">
-    A EMPORTER
+  <!-- Bottom Subtitle -->
+  <line x1="290" y1="254" x2="365" y2="254" stroke="#D7A73E" stroke-width="2" opacity="0.7"/>
+  <text x="450" y="261" text-anchor="middle" fill="#F4C66F" font-size="18" font-family="Arial, sans-serif" font-weight="700" letter-spacing="5">
+    MONTAUBAN
   </text>
+  <line x1="535" y1="254" x2="610" y2="254" stroke="#D7A73E" stroke-width="2" opacity="0.7"/>
 </svg>
-

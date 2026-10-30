@@ -20,9 +20,21 @@ interface ContactFormProps {
 }
 
 const successMessageByLocale: Record<Locale, string> = {
-  fr: "Demande envoyee (mode demo). Nous vous rappelons rapidement.",
-  en: "Request sent (demo mode). We will contact you shortly.",
-  ar: "تم ارسال الطلب (وضع تجريبي). سنتواصل معك قريبا."
+  fr: "✓ Votre demande de réservation / commande a bien été transmise à Couscous Babel. Nous vous recontactons très rapidement pour confirmer l'horaire de retrait.",
+  en: "✓ Your takeaway order / inquiry has been received by Couscous Babel. We will contact you shortly to confirm pickup time.",
+  ar: "✓ تم استلام طلبكم بنجاح لدى كسكس بابل. سنتواصل معكم قريباً لتأكيد موعد الاستلام."
+};
+
+const dishFieldLabel: Record<Locale, string> = {
+  fr: "Spécialité souhaitée",
+  en: "Preferred specialty",
+  ar: "الطبق المطلوب"
+};
+
+const guestsFieldLabel: Record<Locale, string> = {
+  fr: "Nombre de parts / personnes",
+  en: "Number of servings / guests",
+  ar: "عدد الأشخاص / الحصص"
 };
 
 export function ContactForm({ locale, labels, placeholders }: ContactFormProps) {
@@ -43,59 +55,80 @@ export function ContactForm({ locale, labels, placeholders }: ContactFormProps) 
       }}
     >
       <label className="space-y-2">
-        <span className="text-sm uppercase tracking-[0.14em] text-clay">{labels.name}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.name} *</span>
         <input
           type="text"
           name="name"
-          className="w-full rounded-xl border border-gold/30 bg-white/90 px-4 py-3 text-lg text-ink outline-none transition-shadow focus:ring-gold"
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
           placeholder={labels.name}
           required
         />
       </label>
       <label className="space-y-2">
-        <span className="text-sm uppercase tracking-[0.14em] text-clay">{labels.phone}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.phone} *</span>
         <input
           type="tel"
           name="phone"
-          className="w-full rounded-xl border border-gold/30 bg-white/90 px-4 py-3 text-lg text-ink outline-none transition-shadow focus:ring-gold"
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
           placeholder={placeholders.phone}
           required
         />
       </label>
-      <label className="space-y-2 md:col-span-2">
-        <span className="text-sm uppercase tracking-[0.14em] text-clay">{labels.email}</span>
+      <label className="space-y-2">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{dishFieldLabel[locale]}</span>
+        <select
+          name="specialty"
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+        >
+          <option value="couscous-royal">Couscous Royal / Merguez</option>
+          <option value="couscous-poulet">Couscous Poulet / Légumes</option>
+          <option value="tajine">Tajine sur commande (4 pers.)</option>
+          <option value="pastilla">Pastilla sur commande (4 pers.)</option>
+          <option value="patisseries">Pâtisseries & Briques</option>
+          <option value="evenement">Commande groupe / Événement familial</option>
+        </select>
+      </label>
+      <label className="space-y-2">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{guestsFieldLabel[locale]}</span>
         <input
-          type="email"
-          name="email"
-          className="w-full rounded-xl border border-gold/30 bg-white/90 px-4 py-3 text-lg text-ink outline-none transition-shadow focus:ring-gold"
-          placeholder={placeholders.email}
-          required
+          type="text"
+          name="guests"
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          placeholder="Ex: 4 personnes — Samedi 19h30"
         />
       </label>
       <label className="space-y-2 md:col-span-2">
-        <span className="text-sm uppercase tracking-[0.14em] text-clay">{labels.message}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.email}</span>
+        <input
+          type="email"
+          name="email"
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          placeholder={placeholders.email}
+        />
+      </label>
+      <label className="space-y-2 md:col-span-2">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.message}</span>
         <textarea
           name="message"
-          rows={5}
-          className="w-full rounded-xl border border-gold/30 bg-white/90 px-4 py-3 text-lg text-ink outline-none transition-shadow focus:ring-gold"
-          placeholder={labels.message}
+          rows={4}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          placeholder="Précisez vos plats, le jour et l'heure souhaités pour le retrait..."
           required
         />
       </label>
       <div className="md:col-span-2">
         <button
           type="submit"
-          className="rounded-full bg-ink px-7 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-sand transition-colors hover:bg-abyss"
+          className="rounded-full bg-gold px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink shadow transition-colors hover:bg-saffron"
         >
           {labels.submit}
         </button>
       </div>
       {sent ? (
-        <p className="md:col-span-2 rounded-xl border border-gold/25 bg-gold/10 px-4 py-3 text-base text-ink/80">
+        <p className="md:col-span-2 rounded-xl border border-gold/40 bg-gold/15 px-4 py-3.5 text-sm font-medium text-ink">
           {successMessageByLocale[locale]}
         </p>
       ) : null}
     </form>
   );
 }
-

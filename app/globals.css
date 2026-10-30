@@ -3,30 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --ring-gold: rgba(215, 167, 62, 0.4);
+  --ring-gold: rgba(215, 167, 62, 0.45);
 }
 
 * {
-  border-color: rgba(103, 77, 43, 0.2);
+  border-color: rgba(103, 77, 43, 0.18);
 }
 
 body {
   min-height: 100vh;
-  font-family: var(--font-cormorant), serif;
+  font-family: var(--font-cormorant), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
   background:
-    radial-gradient(circle at 8% 10%, rgba(184, 131, 58, 0.26), transparent 36%),
-    radial-gradient(circle at 90% 0%, rgba(150, 104, 46, 0.18), transparent 28%),
-    linear-gradient(165deg, #f0dec1 0%, #f6e7cf 44%, #fcf4e5 100%);
+    radial-gradient(circle at 8% 10%, rgba(184, 131, 58, 0.18), transparent 38%),
+    radial-gradient(circle at 92% 5%, rgba(150, 104, 46, 0.14), transparent 32%),
+    linear-gradient(165deg, #f5e6cc 0%, #faf0de 48%, #fffaf0 100%);
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-cinzel), serif;
-  letter-spacing: 0.02em;
+h4 {
+  font-family: var(--font-cinzel), Georgia, serif;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
 }
 
 .font-arabic,
@@ -46,11 +46,11 @@ h6 {
 }
 
 .section-shell {
-  @apply rounded-3xl border border-gold/25 bg-cream/80 shadow-card backdrop-blur-sm;
+  @apply rounded-3xl border border-gold/30 bg-white/90 shadow-card backdrop-blur-sm;
 }
 
 .dark-shell {
-  @apply rounded-3xl border border-gold/30 bg-ink/95 text-sand shadow-luxe;
+  @apply rounded-3xl border border-gold/35 bg-ink text-sand shadow-luxe;
 }
 
 .gold-gradient-text {
@@ -64,8 +64,8 @@ h6 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
-  background-image: url("/motif-flower.svg");
+  opacity: 0.07;
+  background-image: url("/sitewebcouscousbabel/motif-flower.svg");
   background-size: 130px;
   background-repeat: repeat;
 }
@@ -79,7 +79,7 @@ h6 {
 }
 
 .glass-card {
-  @apply rounded-2xl border border-gold/20 bg-white/75 shadow-card backdrop-blur-md;
+  @apply rounded-2xl border border-gold/25 bg-white/85 shadow-card backdrop-blur-md;
 }
 
 ::selection {

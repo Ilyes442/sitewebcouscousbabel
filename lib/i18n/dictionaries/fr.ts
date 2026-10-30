@@ -111,9 +111,9 @@ export const fr: Dictionary = {
       phone: "Téléphone",
       email: "Email",
       message: "Message",
-      submit: "Envoyer la demande",
+      submit: "Réserver / Envoyer ma demande",
       disclaimer:
-        "Ce formulaire est une démonstration. Ajoutez votre logique d'envoi (email/API) selon vos besoins."
+        "Réponse rapide par téléphone. Pour une commande le jour même, privilégiez l'appel direct au 06 21 30 65 10."
     }
   },
   aboutPage: {

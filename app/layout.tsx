@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
   Cinzel,
-  Cormorant_Garamond,
+  Plus_Jakarta_Sans,
   Noto_Naskh_Arabic
 } from "next/font/google";
 import "./globals.css";
@@ -9,10 +9,11 @@ import "./globals.css";
 const cinzel = Cinzel({
   subsets: ["latin"],
   variable: "--font-cinzel",
-  display: "swap"
+  display: "swap",
+  weight: ["500", "600", "700"]
 });
 
-const cormorant = Cormorant_Garamond({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-cormorant",
   display: "swap",
@@ -28,11 +29,11 @@ const naskh = Noto_Naskh_Arabic({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://couscous-babel.fr"),
-  title: "Couscous Babel",
+  title: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
   description:
-    "Restaurant oriental premium à Montauban. Couscous à emporter, tajines, pastillas et pâtisseries orientales.",
+    "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
   icons: {
-    icon: "/icon.svg"
+    icon: "/sitewebcouscousbabel/icon.svg"
   }
 };
 
@@ -45,7 +46,7 @@ export default function RootLayout({
     <html lang="fr" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${cinzel.variable} ${cormorant.variable} ${naskh.variable} bg-sand text-ink antialiased`}
+        className={`${cinzel.variable} ${jakarta.variable} ${naskh.variable} bg-sand text-ink antialiased`}
       >
         {children}
       </body>

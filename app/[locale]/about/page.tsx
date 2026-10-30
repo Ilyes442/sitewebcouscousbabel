@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
               <div className="section-shell overflow-hidden border-gold/40 bg-white/95 p-4">
                 <div className="relative h-64 overflow-hidden rounded-2xl">
                   <Image
-                    src="/images/gallery/ambiance-service.svg"
+                    src="/sitewebcouscousbabel/images/gallery/ambiance-service.jpg"
                     alt="Couscous Babel ambiance"
                     fill
                     className="object-cover"

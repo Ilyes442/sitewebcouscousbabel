@@ -7,9 +7,15 @@ interface ReviewCardProps {
 }
 
 const localeMonthMap: Record<Locale, string[]> = {
-  fr: ["janv.", "fevr.", "mars", "avr.", "mai", "juin", "juil.", "aout", "sept.", "oct.", "nov.", "dec."],
+  fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   ar: ["ينا", "فبر", "مار", "ابر", "ماي", "يون", "يول", "اغس", "سبت", "اكت", "نوف", "ديس"]
+};
+
+const sourceLabel: Record<Locale, string> = {
+  fr: "Voir l'avis original ↗",
+  en: "View original review ↗",
+  ar: "عرض المصدر ↗"
 };
 
 const formatDateStable = (isoDate: string, locale: Locale) => {
@@ -29,28 +35,35 @@ export function ReviewCard({ testimonial, locale }: ReviewCardProps) {
   const rating = Math.max(1, Math.min(5, Math.round(testimonial.rating)));
 
   return (
-    <article className="section-shell p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div>
-          <h3 className="text-xl font-semibold text-ink">{testimonial.author}</h3>
-          <p className="text-sm uppercase tracking-[0.12em] text-clay">
-            {testimonial.source} | {formatDateStable(testimonial.date, locale)}
+    <article className="section-shell flex h-full flex-col justify-between p-6">
+      <div>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-ink font-heading text-sm font-bold text-gold">
+              {testimonial.author.slice(0, 2).toUpperCase()}
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-ink">{testimonial.author}</h3>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clay">
+                {testimonial.source} · {formatDateStable(testimonial.date, locale)}
+              </p>
+            </div>
+          </div>
+          <p className="text-base font-semibold text-gold">
+            {"\u2605".repeat(rating)}
+            <span className="text-gold/30">{"\u2605".repeat(5 - rating)}</span>
           </p>
         </div>
-        <p className="text-lg font-semibold text-gold">
-          {"\u2605".repeat(rating)}
-          <span className="text-gold/40">{"\u2605".repeat(5 - rating)}</span>
-        </p>
+        <p className="text-base leading-relaxed text-ink/80">« {testimonial.text[locale]} »</p>
       </div>
-      <p className="text-lg leading-relaxed text-ink/80">{testimonial.text[locale]}</p>
       {testimonial.url ? (
         <a
           href={testimonial.url}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-block text-sm font-semibold uppercase tracking-[0.14em] text-clay hover:text-ink"
+          className="mt-5 inline-block border-t border-gold/20 pt-3 text-xs font-bold uppercase tracking-[0.14em] text-clay transition-colors hover:text-ink"
         >
-          Voir la source
+          {sourceLabel[locale]}
         </a>
       ) : null}
     </article>
