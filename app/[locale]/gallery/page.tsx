@@ -30,7 +30,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
   const dictionary = getDictionary(locale);
 
   return (
-    <div className="space-y-14 pb-16 pt-28 md:space-y-20">
+    <div className="space-y-14 pb-16 pt-32 sm:pt-36 md:pt-40 md:space-y-20">
       <section className="px-4 md:px-6">
         <FadeIn className="mx-auto w-full max-w-7xl">
           <div className="dark-shell relative overflow-hidden p-8 md:p-12">

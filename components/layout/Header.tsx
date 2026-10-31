@@ -50,15 +50,15 @@ export function Header({ locale, dictionary }: HeaderProps) {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 py-3.5">
-      <div className="mx-auto w-full max-w-7xl rounded-2xl border border-gold/40 bg-ink/95 px-4 py-3 shadow-luxe backdrop-blur-lg md:px-6">
-        <div className="flex items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-2 sm:px-4 py-2 sm:py-3">
+      <div className="mx-auto w-full max-w-[96rem] rounded-2xl border border-gold/40 bg-ink/95 px-3 py-2.5 shadow-luxe backdrop-blur-lg sm:px-5 md:px-6">
+        <div className="flex items-center justify-between gap-2 lg:gap-4">
           <Link
             href={localizedPath("")}
-            className="group flex items-center gap-3.5"
+            className="group flex items-center gap-2.5 sm:gap-3.5 shrink-0"
             onClick={() => setIsMobileOpen(false)}
           >
-            <div className="relative h-12 w-32 overflow-hidden rounded-full border border-gold/50 bg-[#1A1512] p-0.5 shadow-sm">
+            <div className="relative h-10 w-28 sm:h-12 sm:w-32 shrink-0 overflow-hidden rounded-full border border-gold/50 bg-[#1A1512] p-0.5 shadow-sm">
               <Image
                 src="/sitewebcouscousbabel/logo-couscous-babel.svg"
                 alt="Couscous Babel"
@@ -68,25 +68,25 @@ export function Header({ locale, dictionary }: HeaderProps) {
               />
             </div>
             <div className="hidden leading-tight sm:block">
-              <p className="font-heading text-base font-bold uppercase tracking-[0.14em] text-sand">
+              <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-sand">
                 Couscous Babel
               </p>
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">
                 {dictionary.labels.takeaway} · Montauban
               </p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-3 xl:gap-5 2xl:gap-6 lg:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={localizedPath(item.href)}
                 className={cn(
-                  "text-xs font-semibold uppercase tracking-[0.16em] transition-colors",
+                  "text-[11px] xl:text-xs font-semibold uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors",
                   isActive(item.href)
-                    ? "text-gold"
-                    : "text-sand/85 hover:text-gold"
+                    ? "text-amber-300 font-bold drop-shadow-sm"
+                    : "text-sand/90 hover:text-amber-300"
                 )}
               >
                 {item.label}
@@ -94,26 +94,26 @@ export function Header({ locale, dictionary }: HeaderProps) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2 xl:gap-3 lg:flex shrink-0">
             <LanguageSwitcher locale={locale} />
             <Link
               href={businessInfo.callHref}
-              className="hidden items-center gap-1.5 rounded-full border border-gold/45 px-3.5 py-2 text-xs font-semibold tracking-wider text-sand transition-colors hover:bg-gold/15 xl:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 px-3 py-1.5 xl:px-3.5 xl:py-2 text-[11px] xl:text-xs font-semibold tracking-wide text-sand whitespace-nowrap transition-colors hover:bg-gold/15"
             >
-              <Phone className="h-3.5 w-3.5 text-gold" />
-              <span>{businessInfo.phone}</span>
+              <Phone className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+              <span className="whitespace-nowrap">{businessInfo.phone}</span>
             </Link>
             <button
               onClick={() => setIsReservationOpen(true)}
-              className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-105 transition-transform"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-3 py-1.5 xl:px-4 xl:py-2 text-[11px] xl:text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-105 transition-transform whitespace-nowrap"
             >
-              <CalendarCheck className="h-3.5 w-3.5" />
-              <span>{locale === "ar" ? "حجز طاولة" : locale === "en" ? "Book Table" : "Réserver"}</span>
+              <CalendarCheck className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{locale === "ar" ? "حجز طاولة" : locale === "en" ? "Book Table" : "Réserver"}</span>
             </button>
             <CTAButton
               href={localizedPath("/contact")}
               label={dictionary.buttons.order}
-              className="px-4 py-2 text-xs"
+              className="px-3 py-1.5 xl:px-4 xl:py-2 text-[11px] xl:text-xs whitespace-nowrap"
             />
           </div>
 
@@ -159,7 +159,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                       className={cn(
                         "rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
                         isActive(item.href)
-                          ? "bg-gold/20 text-gold"
+                          ? "bg-gold/20 text-amber-300 font-bold"
                           : "text-sand/85 hover:bg-white/5 hover:text-sand"
                       )}
                     >

@@ -47,7 +47,7 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-semibold uppercase tracking-[0.14em] transition-all",
               activeFilter === filter
-                ? "border-gold bg-ink text-sand"
+                ? "border-amber-400 bg-ink text-amber-300 font-bold shadow-sm"
                 : "border-gold/35 bg-white/70 text-ink hover:border-gold/70 hover:bg-gold/10"
             )}
           >

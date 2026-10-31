@@ -9,11 +9,56 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://couscous-babel.fr"),
-  title: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
+  title: {
+    default: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
+    template: "%s | Couscous Babel"
+  },
   description:
     "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
+  applicationName: "Couscous Babel",
+  category: "restaurant",
+  authors: [{ name: "Couscous Babel", url: "https://couscous-babel.fr" }],
   icons: {
-    icon: "/sitewebcouscousbabel/icon.svg"
+    icon: "/sitewebcouscousbabel/icon.svg",
+    apple: "/sitewebcouscousbabel/icon.svg"
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Couscous Babel",
+    locale: "fr_FR",
+    alternateLocale: ["en_US", "ar_AR"],
+    url: "/",
+    title: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
+    description:
+      "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
+    images: [
+      {
+        url: "/images/gallery/couscous-royal.jpg",
+        width: 1280,
+        height: 884,
+        alt: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
+        type: "image/jpeg"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
+    description:
+      "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
+    images: ["/images/gallery/couscous-royal.jpg"],
+    creator: "@CouscousBabel"
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1
+    }
   }
 };
 

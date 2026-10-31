@@ -28,8 +28,8 @@ export function SectionTitle({
       {kicker ? (
         <p
           className={cn(
-            "text-xs uppercase tracking-[0.24em]",
-            tone === "light" ? "text-gold/80" : "text-clay"
+            "text-xs font-bold uppercase tracking-[0.24em]",
+            tone === "light" ? "text-amber-300 drop-shadow-sm" : "text-[#7A4B1A]"
           )}
         >
           {kicker}
@@ -37,8 +37,8 @@ export function SectionTitle({
       ) : null}
       <h2
         className={cn(
-          "text-3xl font-semibold md:text-4xl",
-          tone === "light" ? "text-sand" : "text-ink"
+          "text-3xl font-bold md:text-4xl",
+          tone === "light" ? "text-amber-50" : "text-[#120F0D]"
         )}
       >
         {title}
@@ -47,7 +47,7 @@ export function SectionTitle({
         <p
           className={cn(
             "text-lg leading-relaxed md:text-xl",
-            tone === "light" ? "text-sand/80" : "text-ink/75"
+            tone === "light" ? "text-sand/95 font-medium" : "text-[#2B231B] font-medium"
           )}
         >
           {subtitle}

@@ -436,7 +436,7 @@ export function ReservationModal({
               onClick={onClose}
               className={`absolute top-4 ${
                 isRtl ? "left-4" : "right-4"
-              } rounded-full p-2 text-sand/60 transition-colors hover:bg-gold/15 hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold`}
+              } rounded-full p-2 text-sand/80 transition-colors hover:bg-gold/15 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-gold`}
               aria-label={t.close}
             >
               <X className="h-5 w-5" />
@@ -446,7 +446,7 @@ export function ReservationModal({
               <div>
                 {/* Modal Header */}
                 <div className="mb-6 space-y-1.5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-gold/15 px-3 py-1 text-xs font-bold text-amber-300">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{t.tagline}</span>
                   </div>
@@ -463,7 +463,7 @@ export function ReservationModal({
 
                 {/* Preselected Dish Notification Badge */}
                 {preselectedDish ? (
-                  <div className="mb-4 flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-2 text-xs text-gold">
+                  <div className="mb-4 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-gold/15 px-3.5 py-2 text-xs font-bold text-amber-300">
                     <Utensils className="h-4 w-4 shrink-0" />
                     <span>
                       <strong className="font-semibold">{t.preselectedBadge}</strong>{" "}
@@ -768,7 +768,7 @@ export function ReservationModal({
                       <span>{t.confirmBtn}</span>
                     </button>
 
-                    <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-sand/60">
+                    <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-sand/80">
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                       <span>{t.guarantee}</span>
                     </p>
@@ -794,17 +794,17 @@ export function ReservationModal({
                 {/* Booking Summary Card */}
                 <div className="mx-auto max-w-sm rounded-2xl border border-gold/30 bg-black/40 p-4 text-left font-mono text-xs space-y-2 text-sand/90">
                   <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                    <span className="text-sand/60">{t.detailName}</span>
+                    <span className="text-sand/80">{t.detailName}</span>
                     <span className="font-bold text-white">{name}</span>
                   </div>
                   <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                    <span className="text-sand/60">{t.detailGuests}</span>
-                    <span className="font-bold text-gold">
+                    <span className="text-sand/80">{t.detailGuests}</span>
+                    <span className="font-bold text-amber-300">
                       {guests} {guests === 1 ? t.personSingular : t.personPlural}
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                    <span className="text-sand/60">{t.detailDateTime}</span>
+                    <span className="text-sand/80">{t.detailDateTime}</span>
                     <span className="font-bold text-white">
                       {date} à {time}
                     </span>

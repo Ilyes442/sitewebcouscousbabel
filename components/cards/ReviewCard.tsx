@@ -44,14 +44,14 @@ export function ReviewCard({ testimonial, locale }: ReviewCardProps) {
             </div>
             <div>
               <h3 className="text-lg font-bold text-ink">{testimonial.author}</h3>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clay">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-clay">
                 {testimonial.source} · {formatDateStable(testimonial.date, locale)}
               </p>
             </div>
           </div>
-          <p className="text-base font-semibold text-gold">
+          <p className="text-base font-bold text-amber-600">
             {"\u2605".repeat(rating)}
-            <span className="text-gold/30">{"\u2605".repeat(5 - rating)}</span>
+            <span className="text-amber-300/40">{"\u2605".repeat(5 - rating)}</span>
           </p>
         </div>
         <p className="text-base leading-relaxed text-ink/80">« {testimonial.text[locale]} »</p>

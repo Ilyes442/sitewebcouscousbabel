@@ -61,7 +61,7 @@ h4 {
 }
 
 .dark-shell {
-  @apply rounded-3xl border border-gold/35 bg-ink text-sand shadow-luxe;
+  @apply rounded-3xl border border-gold/45 bg-[#14100D] text-sand shadow-luxe;
 }
 
 .gold-gradient-text {

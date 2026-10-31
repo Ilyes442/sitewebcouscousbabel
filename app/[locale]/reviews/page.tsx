@@ -12,6 +12,8 @@ import {
 import { getDictionary } from "@/lib/i18n";
 import { isValidLocale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildCompleteGraph, getDefaultGeneratorContext } from "@/lib/seo/schema-generators";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 interface ReviewsPageProps {
   params: Promise<{
@@ -34,9 +36,11 @@ export default async function ReviewsPage({ params }: ReviewsPageProps) {
   const dictionary = getDictionary(locale);
   const average = getAverageRating();
   const sortedTestimonials = getSortedTestimonials();
+  const reviewsGraph = buildCompleteGraph(getDefaultGeneratorContext(locale), "reviews");
 
   return (
-    <div className="space-y-16 pb-16 pt-28 md:space-y-20">
+    <div className="space-y-16 pb-16 pt-32 sm:pt-36 md:pt-40 md:space-y-20">
+      <JsonLd data={reviewsGraph} />
       <section className="px-4 md:px-6">
         <FadeIn className="mx-auto w-full max-w-7xl">
           <div className="dark-shell relative overflow-hidden p-8 md:p-12">
@@ -50,7 +54,7 @@ export default async function ReviewsPage({ params }: ReviewsPageProps) {
                 className="max-w-4xl"
               />
               <div className="rounded-2xl border border-gold/35 bg-black/20 p-6 text-center">
-                <p className="text-xs uppercase tracking-[0.2em] text-gold/80">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
                   {dictionary.reviewsPage.averageTag}
                 </p>
                 <p className="mt-2 text-5xl font-semibold text-sand">{average} / 5</p>
@@ -100,21 +104,23 @@ export default async function ReviewsPage({ params }: ReviewsPageProps) {
 
       <section className="px-4 md:px-6">
         <div className="mx-auto grid w-full max-w-7xl gap-6 lg:grid-cols-[1fr_1fr]">
-          <FadeIn className="section-shell p-8">
-            <SectionTitle title={dictionary.reviewsPage.whatClientsLoveTitle} />
-            <ul className="mt-5 space-y-3 text-lg text-ink/80">
-              {dictionary.reviewsPage.whatClientsLovePoints.map((point) => (
-                <li key={point} className="rounded-xl border border-gold/20 bg-white/70 px-4 py-3">
-                  {point}
-                </li>
-              ))}
-            </ul>
+          <FadeIn className="section-shell p-8 flex flex-col justify-between">
+            <div>
+              <SectionTitle title={dictionary.reviewsPage.whatClientsLoveTitle} />
+              <ul className="mt-5 space-y-3 text-lg text-ink/80">
+                {dictionary.reviewsPage.whatClientsLovePoints.map((point) => (
+                  <li key={point} className="rounded-xl border border-gold/20 bg-white/70 px-4 py-3">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </FadeIn>
 
-          <FadeIn className="dark-shell relative overflow-hidden p-8" delay={0.08}>
+          <FadeIn className="dark-shell relative overflow-hidden p-8 flex flex-col justify-between" delay={0.08}>
             <div className="ornamental-layer" />
             <div className="relative z-10 space-y-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-gold/80">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
                 {dictionary.nav.reviews}
               </p>
               <h3 className="text-3xl font-semibold text-sand">

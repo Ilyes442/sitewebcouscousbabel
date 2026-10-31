@@ -47,10 +47,10 @@ export function MenuItemCard({ item, locale, preOrderLabel }: MenuItemCardProps)
                 ★ {popularLabel[locale]}
               </span>
             ) : null}
-            {item.preOrder ? <Badge label={preOrderLabel} /> : null}
+            {item.preOrder ? <Badge label={preOrderLabel} variant="dark" /> : null}
           </div>
           <div className="absolute bottom-3 right-3.5 rounded-full border border-gold/50 bg-ink/90 px-3.5 py-1 backdrop-blur-md">
-            <span className="text-lg font-bold text-gold">{item.price}</span>
+            <span className="text-lg font-bold text-amber-300">{item.price}</span>
             {item.serving[locale] ? (
               <span className="ml-1 text-xs text-sand/80">{item.serving[locale]}</span>
             ) : null}
@@ -61,7 +61,7 @@ export function MenuItemCard({ item, locale, preOrderLabel }: MenuItemCardProps)
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-xl font-bold text-ink">{item.name[locale]}</h3>
-            {!item.image && item.preOrder ? <Badge label={preOrderLabel} /> : null}
+            {!item.image && item.preOrder ? <Badge label={preOrderLabel} variant="light" /> : null}
           </div>
           <p className="text-sm leading-relaxed text-ink/75">{item.description[locale]}</p>
         </div>
@@ -78,7 +78,7 @@ export function MenuItemCard({ item, locale, preOrderLabel }: MenuItemCardProps)
           )}
           <Link
             href={`/${locale}/contact`}
-            className="text-xs font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:text-clay"
+            className="text-xs font-bold uppercase tracking-[0.12em] text-clay transition-colors hover:text-ink"
           >
             {orderBtnLabel[locale]}
           </Link>

@@ -8,6 +8,8 @@ import { menuCategories } from "@/data/menu";
 import { getDictionary } from "@/lib/i18n";
 import { isValidLocale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildCompleteGraph, getDefaultGeneratorContext } from "@/lib/seo/schema-generators";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MenuInteractiveView } from "@/components/menu/MenuInteractiveView";
 import { MenuSkeleton } from "@/components/menu/MenuSkeleton";
 
@@ -30,9 +32,11 @@ export default async function MenuPage({ params }: MenuPageProps) {
   }
 
   const dictionary = getDictionary(locale);
+  const menuGraph = buildCompleteGraph(getDefaultGeneratorContext(locale), "menu");
 
   return (
-    <div className="space-y-16 pb-16 pt-28 md:space-y-20">
+    <div className="space-y-16 pb-16 pt-32 sm:pt-36 md:pt-40 md:space-y-20">
+      <JsonLd data={menuGraph} />
       <section className="px-4 md:px-6">
         <FadeIn className="mx-auto w-full max-w-7xl">
           <div className="dark-shell relative overflow-hidden p-8 md:p-12">

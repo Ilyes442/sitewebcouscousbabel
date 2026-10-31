@@ -324,7 +324,7 @@ export function MenuInteractiveView({
           aria-busy={isPending}
         >
           <Search
-            className={`absolute top-1/2 -translate-y-1/2 h-5 w-5 text-gold/70 pointer-events-none ${
+            className={`absolute top-1/2 -translate-y-1/2 h-5 w-5 text-amber-300/80 pointer-events-none ${
               isRtl ? "right-4" : "left-4"
             }`}
             aria-hidden="true"
@@ -394,7 +394,7 @@ export function MenuInteractiveView({
               aria-pressed={filterType === "all"}
               className={`rounded-full px-3 py-1 border transition-colors ${
                 filterType === "all"
-                  ? "border-gold/80 bg-gold/20 text-gold font-bold"
+                  ? "border-amber-400 bg-gold/25 text-amber-300 font-bold"
                   : "border-gold/20 bg-transparent text-sand/70 hover:border-gold/40"
               }`}
             >
@@ -482,7 +482,7 @@ export function MenuInteractiveView({
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-gold">{t.trayTitle}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">{t.trayTitle}</p>
                 <p className="text-xs text-sand/80">
                   {t.trayCount(trayItems.length)} ·{" "}
                   <span className="font-bold text-white">
@@ -496,7 +496,7 @@ export function MenuInteractiveView({
               <button
                 type="button"
                 onClick={() => setTrayItems([])}
-                className="rounded-xl px-3 py-2 text-xs text-sand/60 hover:text-red-300 transition-colors"
+                className="rounded-xl px-3 py-2 text-xs text-sand/80 hover:text-red-300 transition-colors"
               >
                 {t.clearTray}
               </button>
@@ -553,7 +553,7 @@ export function MenuInteractiveView({
                         </span>
                       )}
                       {item.preOrder && (
-                        <span className="flex items-center gap-1 rounded-full bg-sky-500/80 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase text-white shadow-md">
+                        <span className="flex items-center gap-1 rounded-full bg-blue-700 px-2.5 py-1 text-[10px] font-bold uppercase text-white shadow-md border border-blue-400/40">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           <span>{preOrderLabel}</span>
                         </span>
@@ -566,7 +566,7 @@ export function MenuInteractiveView({
                         isRtl ? "left-3" : "right-3"
                       }`}
                     >
-                      <span className="text-base font-bold text-gold">{item.price}</span>
+                      <span className="text-base font-bold text-amber-300">{item.price}</span>
                       {item.serving[locale] && (
                         <span className="ml-1 text-[11px] text-sand/75">
                           {item.serving[locale]}
@@ -607,7 +607,7 @@ export function MenuInteractiveView({
                         </>
                       ) : (
                         <>
-                          <Plus className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                          <Plus className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                           <span>{t.addToOrder}</span>
                         </>
                       )}
@@ -616,7 +616,7 @@ export function MenuInteractiveView({
                     <button
                       type="button"
                       onClick={() => handleOpenReservation(item.name[locale])}
-                      className="rounded-xl bg-gold/15 border border-gold/40 px-3.5 py-2 text-xs font-semibold text-gold hover:bg-gold hover:text-ink transition-colors flex items-center gap-1.5"
+                      className="rounded-xl bg-gold/15 border border-gold/40 px-3.5 py-2 text-xs font-bold text-amber-300 hover:bg-gold hover:text-ink transition-colors flex items-center gap-1.5"
                     >
                       <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t.bookDish}</span>
@@ -630,7 +630,7 @@ export function MenuInteractiveView({
       ) : (
         /* Empty State */
         <div className="rounded-3xl border border-gold/30 bg-[#14100D]/80 p-12 text-center space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/30">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-amber-300 border border-gold/40">
             <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
           </div>
           <h3 className="text-lg font-bold text-white">{t.noResultsTitle}</h3>

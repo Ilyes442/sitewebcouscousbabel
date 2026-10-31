@@ -49,7 +49,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const galleryPreview = galleryItems.slice(0, 4);
 
   return (
-    <div className="space-y-20 pb-16 pt-28 md:space-y-24">
+    <div className="space-y-20 pb-16 pt-32 sm:pt-36 md:pt-40 md:space-y-24">
       {/* Hero Section */}
       <section className="px-4 md:px-6">
         <div className="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-stretch">
@@ -57,7 +57,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="ornamental-layer" />
             <div className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-4 py-1.5">
-                <span className="text-gold">★ {average} / 5</span>
+                <span className="font-bold text-amber-300">★ {average} / 5</span>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">
                   {dictionary.home.heroKicker}
                 </span>
@@ -67,7 +67,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 <h1 className="text-balance text-4xl font-bold leading-tight text-sand md:text-5xl xl:text-6xl">
                   {dictionary.home.heroTitle}
                 </h1>
-                <p className="font-heading text-xl font-semibold uppercase tracking-[0.18em] text-gold md:text-2xl">
+                <p className="font-heading text-xl font-bold uppercase tracking-[0.18em] text-amber-300 md:text-2xl">
                   {dictionary.home.heroSubtitle} · Montauban
                 </p>
               </div>
@@ -78,15 +78,15 @@ export default async function HomePage({ params }: HomePageProps) {
 
               <div className="grid grid-cols-3 gap-3 border-y border-gold/20 py-4 text-center sm:text-left">
                 <div>
-                  <p className="text-lg font-bold text-gold md:text-xl">Dès 6,50 €</p>
+                  <p className="text-lg font-bold text-amber-300 md:text-xl">Dès 6,50 €</p>
                   <p className="text-xs uppercase tracking-wider text-sand/75">Couscous maison</p>
                 </div>
                 <div>
-                  <p className="text-lg font-bold text-gold md:text-xl">100% Artisanal</p>
+                  <p className="text-lg font-bold text-amber-300 md:text-xl">100% Artisanal</p>
                   <p className="text-xs uppercase tracking-wider text-sand/75">Semoule fine & produits frais</p>
                 </div>
                 <div>
-                  <p className="text-lg font-bold text-gold md:text-xl">{average} ★</p>
+                  <p className="text-lg font-bold text-amber-300 md:text-xl">{average} ★</p>
                   <p className="text-xs uppercase tracking-wider text-sand/75">Google & Tripadvisor</p>
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
             <div className="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/25 bg-black/30 px-4 py-3 text-xs text-sand/85">
               <span>📍 {businessInfo.address}</span>
-              <span className="font-semibold text-gold">{orderNotice[locale]}</span>
+              <span className="font-bold text-amber-300">{orderNotice[locale]}</span>
             </div>
           </FadeIn>
 
@@ -134,7 +134,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   <p className="font-heading text-2xl font-bold">Couscous Royal & Merguez</p>
                   <p className="text-xs text-sand/85">Semoule fine, viandes mijotées, merguez grillées & bouillon parfumé</p>
                 </div>
-                <span className="shrink-0 rounded-full border border-gold/60 bg-ink/90 px-3.5 py-1.5 text-base font-bold text-gold">
+                <span className="shrink-0 rounded-full border border-gold/60 bg-ink/90 px-3.5 py-1.5 text-base font-bold text-amber-300">
                   10,50 €
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default async function HomePage({ params }: HomePageProps) {
               </div>
               <Link
                 href={businessInfo.callHref}
-                className="shrink-0 rounded-full bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wider text-gold transition-colors hover:bg-abyss"
+                className="shrink-0 rounded-full bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 transition-colors hover:bg-abyss"
               >
                 {dictionary.buttons.call}
               </Link>
@@ -243,7 +243,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/25 bg-ink p-5 text-sand">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
                   Envie d&apos;un tajine ou d&apos;une pastilla ?
                 </p>
                 <p className="text-sm text-sand/85">{orderNotice[locale]}</p>
@@ -350,7 +350,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="ornamental-layer" />
             <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
                   {dictionary.home.orderModesTitle}
                 </p>
                 <h3 className="text-2xl font-bold text-sand md:text-4xl">

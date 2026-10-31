@@ -26,7 +26,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
       <div className="ornamental-layer opacity-10" />
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 md:grid-cols-3 md:px-6">
         <div className="space-y-4">
-          <p className="text-2xl font-semibold uppercase tracking-[0.16em] text-gold">
+          <p className="text-2xl font-bold uppercase tracking-[0.16em] text-amber-300">
             Couscous Babel
           </p>
           <p className="max-w-sm text-lg text-sand/80">{dictionary.footer.tagline}</p>
@@ -46,7 +46,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
         </div>
 
         <div>
-          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-gold">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
             {dictionary.nav.menu}
           </p>
           <ul className="space-y-2">
@@ -54,7 +54,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
               <li key={link.path}>
                 <Link
                   href={`/${locale}${link.path}`}
-                  className="text-lg text-sand/85 transition-colors hover:text-gold"
+                  className="text-lg text-sand/85 transition-colors hover:text-amber-300"
                 >
                   {link.label}
                 </Link>
@@ -64,25 +64,25 @@ export function Footer({ locale, dictionary }: FooterProps) {
         </div>
 
         <div className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-gold">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
             {dictionary.labels.address}
           </p>
           <p className="text-lg text-sand/90">{businessInfo.address}</p>
-          <p className="text-sm uppercase tracking-[0.2em] text-gold">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
             {dictionary.labels.phone}
           </p>
           <Link
             href={businessInfo.callHref}
-            className="block text-lg text-sand/90 transition-colors hover:text-gold"
+            className="block text-lg text-sand/90 transition-colors hover:text-amber-300"
           >
             {businessInfo.phone}
           </Link>
-          <p className="text-sm uppercase tracking-[0.2em] text-gold">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
             {dictionary.labels.email}
           </p>
           <Link
             href={businessInfo.emailHref}
-            className="block text-lg text-sand/90 transition-colors hover:text-gold"
+            className="block text-lg text-sand/90 transition-colors hover:text-amber-300"
           >
             {businessInfo.email}
           </Link>

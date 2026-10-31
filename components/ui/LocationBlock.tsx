@@ -12,7 +12,7 @@ export function LocationBlock({ title, buttonLabel }: LocationBlockProps) {
       <div className="ornamental-layer" />
       <div className="relative z-10 grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div className="space-y-4">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
             Accès & Retrait des commandes
           </p>
           <h3 className="text-2xl font-semibold text-sand md:text-3xl">{title}</h3>

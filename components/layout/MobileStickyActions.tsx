@@ -38,7 +38,7 @@ export function MobileStickyActions({
               }
               className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors"
             >
-              <Phone className="h-4 w-4 text-gold mb-0.5" />
+              <Phone className="h-4 w-4 text-amber-300 mb-0.5" />
               <span>{dictionary.buttons.call}</span>
             </Link>
 
@@ -57,7 +57,7 @@ export function MobileStickyActions({
               href={`/${locale}/menu`}
               className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors"
             >
-              <UtensilsCrossed className="h-4 w-4 text-gold mb-0.5" />
+              <UtensilsCrossed className="h-4 w-4 text-amber-300 mb-0.5" />
               <span>{dictionary.nav.menu}</span>
             </Link>
           </div>

@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const dictionary = getDictionary(locale);
 
   return (
-    <div className="space-y-16 pb-16 pt-28 md:space-y-20">
+    <div className="space-y-16 pb-16 pt-32 sm:pt-36 md:pt-40 md:space-y-20">
       <section className="px-4 md:px-6">
         <FadeIn className="mx-auto w-full max-w-7xl">
           <div className="dark-shell relative overflow-hidden p-8 md:p-12">
@@ -100,7 +100,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           <div className="dark-shell relative overflow-hidden p-8 text-center md:p-10">
             <div className="ornamental-layer" />
             <div className="relative z-10 space-y-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-gold/80">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
                 Couscous Babel
               </p>
               <h3 className="text-3xl font-semibold text-sand md:text-4xl">

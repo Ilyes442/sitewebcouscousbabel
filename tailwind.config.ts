@@ -15,7 +15,7 @@ const config: Config = {
         gold: "#d7a73e",
         saffron: "#f4c66f",
         sand: "#f7edd8",
-        clay: "#a8733f",
+        clay: "#784415",
         cream: "#fff9ee"
       },
       fontFamily: {

@@ -33,7 +33,7 @@ export function FaqAccordion({ locale, items }: FaqAccordionProps) {
               onClick={() => setOpenId(isOpen ? null : item.id)}
             >
               <span className="text-xl font-semibold text-ink">{item.question[locale]}</span>
-              <span className="text-2xl text-clay">{isOpen ? "-" : "+"}</span>
+              <span className="text-2xl font-bold text-clay">{isOpen ? "−" : "+"}</span>
             </button>
 
             <AnimatePresence initial={false}>
