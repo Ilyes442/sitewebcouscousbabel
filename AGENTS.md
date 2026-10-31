@@ -30,7 +30,7 @@ Assign tasks by role name (e.g. `assignee='developer'`). The system routes to th
 
 ## Active Discussions
 
-- `[t_76e84a7c]` Validation de l'atteinte de la stop condition et clôture du  (steps 0/30, discussing)
+- `[t_76e84a7c]` Validation de l'atteinte de la stop condition et clôture du  (steps 1/30, discussing)
 
 ## Kanban Summary
 
@@ -48,7 +48,7 @@ Assign tasks by role name (e.g. `assignee='developer'`). The system routes to th
 - `t_7a19ae5a` assignee=web-tester — Réaliser et formaliser l'audit UX d'agrément utilisateur dan
 - `t_06d9b3ae` assignee=web-dev — Structurer, commiter atomiquement les 94 fichiers modifiés/s
 
-**Last heartbeat:** 2026-10-31T06:12:18.302136+00:00
+**Last heartbeat:** 2026-10-31T06:23:20.255175+00:00
 
 ## Recent Decisions
 
