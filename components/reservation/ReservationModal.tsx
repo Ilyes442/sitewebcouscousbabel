@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Calendar,
@@ -11,27 +11,32 @@ import {
   X,
   Phone,
   User,
+  Mail,
   Utensils,
   CalendarPlus,
   ShieldCheck,
-  PartyPopper
+  PartyPopper,
+  AlertCircle
 } from "lucide-react";
-import type { Locale } from "@/lib/i18n/config";
-
-interface ReservationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  locale: Locale;
-  preselectedDish?: string;
-}
+import type {
+  ReservationModalProps,
+  ReservationPayload,
+  ReservationFormErrors,
+  DiningZone
+} from "@/types/island-contracts";
+import { RESERVATION_RULES } from "@/types/island-contracts";
+import {
+  ALLOWED_TIME_SLOTS,
+  validateReservationForm,
+  generateGoogleCalendarUrl,
+  type ReservationFormData
+} from "./reservation-validation";
 
 const labels = {
   fr: {
     title: "Réserver une Table",
-    subtitle: "Une table d'exception chez Couscous Babel",
-    step1: "1. Votre table",
-    step2: "2. Vos coordonnées",
-    step3: "3. Confirmation",
+    subtitle: "Une table d'exception chez Couscous Babel à Montauban",
+    tagline: "Réservation en Direct",
     guests: "Nombre de convives",
     date: "Date souhaitée",
     time: "Créneau horaire",
@@ -40,24 +45,35 @@ const labels = {
     zoneTerrace: "Terrasse Chauffée",
     zonePrivate: "Salon Intimiste",
     name: "Nom & Prénom",
+    namePlaceholder: "Ilyes Ben...",
     phone: "Numéro de téléphone",
+    phonePlaceholder: "06 12 34 56 78",
     email: "Adresse e-mail (facultatif)",
-    notes: "Demande spéciale (intolérances, anniversaire...)",
+    emailPlaceholder: "contact@exemple.fr",
+    notes: "Demande spéciale (intolérances, événement...)",
     notesPlaceholder: "Ex: Table au calme, couscous sans gluten...",
+    preselectedBadge: "Plat sélectionné :",
     confirmBtn: "Confirmer ma réservation",
     successTitle: "Votre table est réservée !",
-    successText: "Merci ! Notre équipe a bien pris en compte votre réservation. Un SMS de rappel vous sera envoyé.",
+    successText: "Merci ! Notre équipe a bien enregistré votre réservation. Un SMS de confirmation vous a été adressé.",
+    bookingDetails: "Récapitulatif de la réservation",
+    detailName: "Nom :",
+    detailGuests: "Convives :",
+    detailDateTime: "Date & Heure :",
+    detailZone: "Espace :",
+    detailPhone: "Téléphone :",
+    detailEmail: "E-mail :",
+    detailDish: "Plat souhaité :",
     addToCal: "Ajouter à mon agenda",
     close: "Fermer",
     guarantee: "Réservation instantanée sans prépaiement · Confirmation immédiate",
-    validationMsg: "Veuillez remplir votre nom et numéro de téléphone pour valider."
+    personSingular: "personne",
+    personPlural: "personnes"
   },
   en: {
     title: "Book a Table",
-    subtitle: "An unforgettable dining experience at Couscous Babel",
-    step1: "1. Your table",
-    step2: "2. Your details",
-    step3: "3. Confirmation",
+    subtitle: "An exceptional culinary journey at Couscous Babel in Montauban",
+    tagline: "Direct Booking",
     guests: "Number of guests",
     date: "Preferred date",
     time: "Time slot",
@@ -66,24 +82,35 @@ const labels = {
     zoneTerrace: "Heated Terrace",
     zonePrivate: "Cozy Lounge",
     name: "Full Name",
+    namePlaceholder: "John Doe...",
     phone: "Phone Number",
-    email: "Email (optional)",
+    phonePlaceholder: "+33 6 12 34 56 78",
+    email: "Email Address (optional)",
+    emailPlaceholder: "john@example.com",
     notes: "Special requests (allergies, celebration...)",
-    notesPlaceholder: "E.g. Quiet table, gluten-free couscous...",
+    notesPlaceholder: "E.g. Quiet corner, gluten-free option...",
+    preselectedBadge: "Selected dish:",
     confirmBtn: "Confirm my reservation",
     successTitle: "Your table is booked!",
-    successText: "Thank you! Our team has registered your reservation. A confirmation will be sent shortly.",
+    successText: "Thank you! Your table is reserved. A confirmation SMS will be sent shortly.",
+    bookingDetails: "Booking Summary",
+    detailName: "Name:",
+    detailGuests: "Guests:",
+    detailDateTime: "Date & Time:",
+    detailZone: "Seating:",
+    detailPhone: "Phone:",
+    detailEmail: "Email:",
+    detailDish: "Selected dish:",
     addToCal: "Add to Calendar",
     close: "Close",
     guarantee: "Instant booking without prepayment · Direct confirmation",
-    validationMsg: "Please provide your name and phone number."
+    personSingular: "guest",
+    personPlural: "guests"
   },
   ar: {
     title: "حجز طاولة",
-    subtitle: "تجربة ضيافة استثنائية في كسكس بابل",
-    step1: "١. الطاولة",
-    step2: "٢. معلومات الاتصال",
-    step3: "٣. التأكيد",
+    subtitle: "تجربة ضيافة استثنائية في كسكس بابل بمونتوبان",
+    tagline: "حجز مباشر",
     guests: "عدد الضيوف",
     date: "التاريخ المطلوب",
     time: "التوقيت",
@@ -92,377 +119,747 @@ const labels = {
     zoneTerrace: "الشرفة الخارجية",
     zonePrivate: "الصالون الخاص",
     name: "الاسم الكامل",
+    namePlaceholder: "محمد علي...",
     phone: "رقم الهاتف",
+    phonePlaceholder: "06 12 34 56 78",
     email: "البريد الإلكتروني (اختياري)",
+    emailPlaceholder: "contact@example.com",
     notes: "ملاحظات خاصة (حساسية، مناسبة...)",
     notesPlaceholder: "مثال: طاولة هادئة...",
+    preselectedBadge: "الطبق المختار:",
     confirmBtn: "تأكيد الحجز الآن",
     successTitle: "تم تأكيد حجز طاولتكم بنجاح !",
-    successText: "شكراً لثقتكم. لقد سجل فريقنا طلبكم وسنتواصل معكم لتأكيد أدق التفاصيل.",
+    successText: "شكراً لثقتكم. لقد تم تسجيل حجزكم وسنوافيكم بتأكيد فوري عبر رسالة نصية قصيرة.",
+    bookingDetails: "تفاصيل الحجز",
+    detailName: "الاسم :",
+    detailGuests: "الضيوف :",
+    detailDateTime: "التاريخ والتوقيت :",
+    detailZone: "المكان :",
+    detailPhone: "الهاتف :",
+    detailEmail: "البريد :",
+    detailDish: "الطبق المفضل :",
     addToCal: "إضافة إلى التقويم",
     close: "إغلاق",
     guarantee: "حجز فوري بدون دفع مسبق · تأكيد فوري",
-    validationMsg: "يرجى كتابة الاسم ورقم الهاتف لإتمام الحجز."
+    personSingular: "شخص",
+    personPlural: "أشخاص"
   }
-};
-
-const TIME_SLOTS = [
-  "12:00", "12:30", "13:00", "13:30",
-  "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"
-];
+} as const;
 
 export function ReservationModal({
   isOpen,
   onClose,
   locale,
-  preselectedDish
+  preselectedDish,
+  onSuccess
 }: ReservationModalProps) {
   const t = labels[locale] || labels.fr;
   const isRtl = locale === "ar";
 
-  const [guests, setGuests] = useState(2);
-  const [date, setDate] = useState(() => {
+  // Today's date in YYYY-MM-DD
+  const getTodayStr = () => {
     const today = new Date();
     return today.toISOString().split("T")[0];
-  });
-  const [time, setTime] = useState("19:30");
-  const [zone, setZone] = useState("dining");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [notes, setNotes] = useState(preselectedDish ? `Plat souhaité : ${preselectedDish}` : "");
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  const modalRef = useRef<HTMLDivElement>(null);
+  };
 
-  // Trigger confetti burst on success
-  const triggerConfetti = async () => {
+  // Form states
+  const [guests, setGuests] = useState<number>(RESERVATION_RULES.DEFAULT_GUESTS);
+  const [date, setDate] = useState<string>(getTodayStr);
+  const [time, setTime] = useState<string>(RESERVATION_RULES.DEFAULT_TIME);
+  const [zone, setZone] = useState<DiningZone>(RESERVATION_RULES.DEFAULT_ZONE);
+  const [name, setName] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [notes, setNotes] = useState<string>(
+    preselectedDish ? `Plat souhaité : ${preselectedDish}` : ""
+  );
+
+  // Status & error states
+  const [isSuccess, setIsSuccess] = useState<boolean>(false);
+  const [errors, setErrors] = useState<ReservationFormErrors>({});
+  const [lastPayload, setLastPayload] = useState<ReservationPayload | null>(null);
+
+  // DOM Refs for focus management & accessibility
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousActiveElement = useRef<HTMLElement | null>(null);
+
+  // Synchronize preselectedDish when it changes
+  useEffect(() => {
+    if (preselectedDish) {
+      setNotes((prev) => {
+        if (!prev || prev.includes("Plat souhaité")) {
+          return `Plat souhaité : ${preselectedDish}`;
+        }
+        return `${prev} (Plat souhaité : ${preselectedDish})`;
+      });
+    }
+  }, [preselectedDish]);
+
+  // Reset form when opening fresh
+  useEffect(() => {
+    if (isOpen) {
+      setIsSuccess(false);
+      setErrors({});
+      setDate(getTodayStr());
+    }
+  }, [isOpen]);
+
+  // Dynamic import on demand for canvas-confetti (strictly segregated from initial bundle)
+  const triggerConfetti = useCallback(async () => {
     try {
-      const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // 1. Accessibility guard: respect prefers-reduced-motion (WCAG 2.2 AAA)
+      const isReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (isReducedMotion) return;
 
-      const confetti = (await import("canvas-confetti")).default;
+      // 2. Dynamic import à la demande
+      const confettiModule = await import("canvas-confetti");
+      const confetti = confettiModule.default;
+
+      // 3. First burst: Oriental brand colors (Gold, Amber, Emerald, Sand)
       confetti({
-        particleCount: 80,
+        particleCount: 85,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ["#D4AF37", "#F59E0B", "#10B981", "#E5E7EB", "#B45309"]
+        colors: ["#D4AF37", "#F59E0B", "#10B981", "#E5E7EB", "#B45309"],
+        disableForReducedMotion: true
       });
+
+      // 4. Secondary lateral bursts for festive celebration
       setTimeout(() => {
         confetti({
-          particleCount: 50,
+          particleCount: 45,
           angle: 60,
           spread: 55,
           origin: { x: 0 },
-          colors: ["#D4AF37", "#10B981"]
+          colors: ["#D4AF37", "#10B981"],
+          disableForReducedMotion: true
         });
         confetti({
-          particleCount: 50,
+          particleCount: 45,
           angle: 120,
           spread: 55,
           origin: { x: 1 },
-          colors: ["#D4AF37", "#F59E0B"]
+          colors: ["#D4AF37", "#F59E0B"],
+          disableForReducedMotion: true
         });
-      }, 250);
-    } catch {
-      // Graceful fallback
+      }, 200);
+    } catch (err) {
+      // Graceful degradation: never block user flow if confetti fails
+      console.warn("Confetti dynamic load failed gracefully:", err);
     }
-  };
+  }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Form submission handler with strict validation
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg(t.validationMsg);
+
+    const formData: ReservationFormData = {
+      guests,
+      date,
+      time,
+      zone,
+      name,
+      phone,
+      email: email.trim() || undefined,
+      notes: notes.trim() || undefined,
+      preselectedDish
+    };
+
+    const validation = validateReservationForm(formData, locale);
+
+    if (!validation.isValid) {
+      setErrors(validation.errors);
       return;
     }
-    setErrorMsg("");
+
+    setErrors({});
+
+    const payload: ReservationPayload = {
+      guests,
+      date,
+      time,
+      zone,
+      name: name.trim(),
+      phone: validation.sanitizedPhone || phone.trim(),
+      email: email.trim() || undefined,
+      notes: notes.trim() || undefined,
+      preselectedDish: preselectedDish || undefined,
+      locale,
+      createdAt: new Date().toISOString()
+    };
+
+    setLastPayload(payload);
     setIsSuccess(true);
+
+    // Call downstream listener if registered
+    if (onSuccess) {
+      try {
+        onSuccess(payload);
+      } catch (err) {
+        console.error("Reservation onSuccess callback error:", err);
+      }
+    }
+
+    // Trigger celebration
     triggerConfetti();
   };
 
+  // Google Calendar integration
   const handleAddToCalendar = () => {
-    const startDateTime = `${date.replace(/-/g, "")}T${time.replace(":", "")}00`;
-    const title = encodeURIComponent("Dîner chez Couscous Babel");
-    const details = encodeURIComponent(`Réservation pour ${guests} personnes.\nZone : ${zone}\nContact : Couscous Babel - 01 42 08 20 20`);
-    const location = encodeURIComponent("Couscous Babel, Paris");
-    const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDateTime}/${startDateTime}&details=${details}&location=${location}`;
-    window.open(gCalUrl, "_blank", "noopener,noreferrer");
+    if (!lastPayload) return;
+    const url = generateGoogleCalendarUrl(lastPayload);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  // Close on Escape
+  // Focus Trap, Body Scroll Lock, and Escape Key Handling
   useEffect(() => {
+    if (!isOpen) return;
+
+    // Save previous active element to restore focus on close
+    previousActiveElement.current = document.activeElement as HTMLElement | null;
+
+    // Lock body scroll
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // Set initial focus
+    const timer = setTimeout(() => {
+      const modal = modalRef.current;
+      if (!modal) return;
+
+      const focusableSelector =
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const focusableElements = modal.querySelectorAll<HTMLElement>(focusableSelector);
+
+      if (focusableElements.length > 0) {
+        // Prefer first input or close button
+        const firstInput = modal.querySelector<HTMLElement>("input, select");
+        (firstInput || focusableElements[0]).focus();
+      }
+    }, 50);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const modal = modalRef.current;
+        if (!modal) return;
+
+        const focusableSelector =
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        const focusableElements = Array.from(
+          modal.querySelectorAll<HTMLElement>(focusableSelector)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+
+      // Restore focus to original element
+      if (
+        previousActiveElement.current &&
+        typeof previousActiveElement.current.focus === "function"
+      ) {
+        previousActiveElement.current.focus();
+      }
+    };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  const zoneOptions: Array<{ id: DiningZone; label: string; icon: string }> = [
+    { id: "dining", label: t.zoneDining, icon: "🏛️" },
+    { id: "terrace", label: t.zoneTerrace, icon: "🌿" },
+    { id: "private", label: t.zonePrivate, icon: "✨" }
+  ];
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="reservation-title"
-        dir={isRtl ? "rtl" : "ltr"}
-      >
-        {/* Backdrop blur */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/75 backdrop-blur-md"
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          ref={modalRef}
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-gold/40 bg-[#120F0D] p-6 shadow-2xl md:p-8 text-sand"
+      {isOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reservation-modal-title"
+          aria-describedby="reservation-modal-desc"
+          dir={isRtl ? "rtl" : "ltr"}
         >
-          {/* Close button */}
-          <button
+          {/* Backdrop with motion blur */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-full p-2 text-sand/60 transition-colors hover:bg-gold/15 hover:text-gold"
-            aria-label={t.close}
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            aria-hidden="true"
+          />
+
+          {/* Modal Window Container */}
+          <motion.div
+            ref={modalRef}
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 15 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-gold/40 bg-[#120F0D] p-6 shadow-2xl md:p-8 text-sand"
           >
-            <X className="h-5 w-5" />
-          </button>
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              className={`absolute top-4 ${
+                isRtl ? "left-4" : "right-4"
+              } rounded-full p-2 text-sand/60 transition-colors hover:bg-gold/15 hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold`}
+              aria-label={t.close}
+            >
+              <X className="h-5 w-5" />
+            </button>
 
-          {!isSuccess ? (
-            <div>
-              {/* Header */}
-              <div className="mb-6 space-y-1.5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Réservation en Direct</span>
-                </div>
-                <h2 id="reservation-title" className="font-heading text-2xl font-bold tracking-tight text-white md:text-3xl">
-                  {t.title}
-                </h2>
-                <p className="text-xs text-sand/80 md:text-sm">{t.subtitle}</p>
-              </div>
-
-              {errorMsg ? (
-                <div className="mb-4 rounded-xl border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-300">
-                  {errorMsg}
-                </div>
-              ) : null}
-
-              {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Guests & Date & Time */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                      <Users className="h-3.5 w-3.5 text-gold" />
-                      <span>{t.guests}</span>
-                    </label>
-                    <select
-                      value={guests}
-                      onChange={(e) => setGuests(Number(e.target.value))}
-                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2.5 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20].map((num) => (
-                        <option key={num} value={num}>
-                          {num} {num === 1 ? "personne" : "personnes"}
-                        </option>
-                      ))}
-                    </select>
+            {!isSuccess ? (
+              <div>
+                {/* Modal Header */}
+                <div className="mb-6 space-y-1.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{t.tagline}</span>
                   </div>
-
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                      <Calendar className="h-3.5 w-3.5 text-gold" />
-                      <span>{t.date}</span>
-                    </label>
-                    <input
-                      type="date"
-                      value={date}
-                      min={new Date().toISOString().split("T")[0]}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                      <Clock className="h-3.5 w-3.5 text-gold" />
-                      <span>{t.time}</span>
-                    </label>
-                    <select
-                      value={time}
-                      onChange={(e) => setTime(e.target.value)}
-                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2.5 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                    >
-                      {TIME_SLOTS.map((slot) => (
-                        <option key={slot} value={slot}>
-                          {slot}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Seating preference */}
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-sand/90">
-                    {t.zone}
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { id: "dining", label: t.zoneDining, icon: "🏛️" },
-                      { id: "terrace", label: t.zoneTerrace, icon: "🌿" },
-                      { id: "private", label: t.zonePrivate, icon: "✨" }
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setZone(item.id)}
-                        className={`flex flex-col items-center justify-center rounded-xl border p-2.5 text-center text-xs transition-all ${
-                          zone === item.id
-                            ? "border-gold bg-gold/20 text-white font-bold shadow-sm"
-                            : "border-gold/20 bg-[#1A1613]/80 text-sand/70 hover:border-gold/40"
-                        }`}
-                      >
-                        <span className="text-base">{item.icon}</span>
-                        <span className="mt-1 line-clamp-1">{item.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* User info */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                      <User className="h-3.5 w-3.5 text-gold" />
-                      <span>{t.name} *</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Ilyes Ben..."
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                      <Phone className="h-3.5 w-3.5 text-gold" />
-                      <span>{t.phone} *</span>
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="06 12 34 56 78"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                    />
-                  </div>
-                </div>
-
-                {/* Optional notes */}
-                <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90">
-                    <Utensils className="h-3.5 w-3.5 text-gold" />
-                    <span>{t.notes}</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder={t.notesPlaceholder}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
-                  />
-                </div>
-
-                {/* Submit button */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold to-amber-500 py-3.5 text-center text-sm font-bold uppercase tracking-wider text-ink shadow-lg transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99]"
+                  <h2
+                    id="reservation-modal-title"
+                    className="font-heading text-2xl font-bold tracking-tight text-white md:text-3xl"
                   >
-                    <PartyPopper className="h-4 w-4 text-ink transition-transform group-hover:rotate-12" />
-                    <span>{t.confirmBtn}</span>
-                  </button>
-                  <p className="mt-2.5 text-center text-[11px] text-sand/60 flex items-center justify-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>{t.guarantee}</span>
+                    {t.title}
+                  </h2>
+                  <p id="reservation-modal-desc" className="text-xs text-sand/80 md:text-sm">
+                    {t.subtitle}
                   </p>
                 </div>
-              </form>
-            </div>
-          ) : (
-            /* Success confirmation screen */
-            <div className="py-6 text-center space-y-5" aria-live="polite">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                <CheckCircle2 className="h-9 w-9" />
-              </div>
 
-              <div className="space-y-2">
-                <h3 className="font-heading text-2xl font-bold text-white md:text-3xl">
-                  {t.successTitle}
-                </h3>
-                <p className="text-sm text-sand/85 max-w-md mx-auto leading-relaxed">
-                  {t.successText}
-                </p>
-              </div>
+                {/* Preselected Dish Notification Badge */}
+                {preselectedDish ? (
+                  <div className="mb-4 flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-2 text-xs text-gold">
+                    <Utensils className="h-4 w-4 shrink-0" />
+                    <span>
+                      <strong className="font-semibold">{t.preselectedBadge}</strong>{" "}
+                      {preselectedDish}
+                    </span>
+                  </div>
+                ) : null}
 
-              {/* Booking summary card */}
-              <div className="mx-auto max-w-sm rounded-2xl border border-gold/30 bg-black/40 p-4 text-left font-mono text-xs space-y-2 text-sand/90">
-                <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                  <span className="text-sand/60">Nom :</span>
-                  <span className="font-bold text-white">{name}</span>
-                </div>
-                <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                  <span className="text-sand/60">Convives :</span>
-                  <span className="font-bold text-gold">{guests} personnes</span>
-                </div>
-                <div className="flex justify-between border-b border-gold/20 pb-1.5">
-                  <span className="text-sand/60">Date & Heure :</span>
-                  <span className="font-bold text-white">{date} à {time}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sand/60">Téléphone :</span>
-                  <span className="text-white">{phone}</span>
-                </div>
-              </div>
+                {/* General Alert Error Banner */}
+                {errors.general ? (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-300"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0 text-red-400 mt-0.5" />
+                    <span>{errors.general}</span>
+                  </div>
+                ) : null}
 
-              {/* Actions */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={handleAddToCalendar}
-                  className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/15 px-5 py-2.5 text-xs font-bold text-gold hover:bg-gold/25 transition-colors"
-                >
-                  <CalendarPlus className="h-4 w-4" />
-                  <span>{t.addToCal}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="w-full sm:w-auto rounded-xl bg-gold px-6 py-2.5 text-xs font-bold text-ink hover:bg-amber-400 transition-colors"
-                >
-                  {t.close}
-                </button>
+                {/* Reservation Form */}
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                  {/* Row 1: Guests, Date, Time */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {/* Guests Selection */}
+                    <div>
+                      <label
+                        htmlFor="reservation-guests"
+                        className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                      >
+                        <Users className="h-3.5 w-3.5 text-gold" />
+                        <span>{t.guests}</span>
+                      </label>
+                      <select
+                        id="reservation-guests"
+                        value={guests}
+                        onChange={(e) => setGuests(Number(e.target.value))}
+                        className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2.5 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20].map((num) => (
+                          <option key={num} value={num}>
+                            {num} {num === 1 ? t.personSingular : t.personPlural}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Date Picker */}
+                    <div>
+                      <label
+                        htmlFor="reservation-date"
+                        className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                      >
+                        <Calendar className="h-3.5 w-3.5 text-gold" />
+                        <span>{t.date} *</span>
+                      </label>
+                      <input
+                        id="reservation-date"
+                        type="date"
+                        value={date}
+                        min={getTodayStr()}
+                        onChange={(e) => {
+                          setDate(e.target.value);
+                          if (errors.date) {
+                            setErrors((prev) => ({ ...prev, date: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.date)}
+                        aria-errormessage={errors.date ? "reservation-date-error" : undefined}
+                        className={`w-full rounded-xl border bg-[#1A1613] px-3 py-2 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold ${
+                          errors.date ? "border-red-500" : "border-gold/30"
+                        }`}
+                        required
+                      />
+                      {errors.date ? (
+                        <p
+                          id="reservation-date-error"
+                          role="alert"
+                          className="mt-1 text-[11px] text-red-400"
+                        >
+                          {errors.date}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {/* Time Picker */}
+                    <div>
+                      <label
+                        htmlFor="reservation-time"
+                        className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                      >
+                        <Clock className="h-3.5 w-3.5 text-gold" />
+                        <span>{t.time} *</span>
+                      </label>
+                      <select
+                        id="reservation-time"
+                        value={time}
+                        onChange={(e) => {
+                          setTime(e.target.value);
+                          if (errors.time) {
+                            setErrors((prev) => ({ ...prev, time: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.time)}
+                        aria-errormessage={errors.time ? "reservation-time-error" : undefined}
+                        className={`w-full rounded-xl border bg-[#1A1613] px-3 py-2.5 text-sm text-sand focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold ${
+                          errors.time ? "border-red-500" : "border-gold/30"
+                        }`}
+                      >
+                        {ALLOWED_TIME_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.time ? (
+                        <p
+                          id="reservation-time-error"
+                          role="alert"
+                          className="mt-1 text-[11px] text-red-400"
+                        >
+                          {errors.time}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {/* Seating Preference Zone */}
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-sand/90">
+                      {t.zone}
+                    </label>
+                    <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t.zone}>
+                      {zoneOptions.map((item) => {
+                        const isSelected = zone === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => setZone(item.id)}
+                            className={`flex flex-col items-center justify-center rounded-xl border p-2.5 text-center text-xs transition-all ${
+                              isSelected
+                                ? "border-gold bg-gold/20 text-white font-bold shadow-sm ring-1 ring-gold/50"
+                                : "border-gold/20 bg-[#1A1613]/80 text-sand/70 hover:border-gold/40"
+                            }`}
+                          >
+                            <span className="text-base" aria-hidden="true">
+                              {item.icon}
+                            </span>
+                            <span className="mt-1 line-clamp-1">{item.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Name & Phone */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {/* Name Field */}
+                    <div>
+                      <label
+                        htmlFor="reservation-name"
+                        className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                      >
+                        <User className="h-3.5 w-3.5 text-gold" />
+                        <span>{t.name} *</span>
+                      </label>
+                      <input
+                        id="reservation-name"
+                        type="text"
+                        placeholder={t.namePlaceholder}
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (errors.name) {
+                            setErrors((prev) => ({ ...prev, name: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-errormessage={errors.name ? "reservation-name-error" : undefined}
+                        className={`w-full rounded-xl border bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold ${
+                          errors.name ? "border-red-500" : "border-gold/30"
+                        }`}
+                        required
+                      />
+                      {errors.name ? (
+                        <p
+                          id="reservation-name-error"
+                          role="alert"
+                          className="mt-1 text-[11px] text-red-400"
+                        >
+                          {errors.name}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {/* Phone Field */}
+                    <div>
+                      <label
+                        htmlFor="reservation-phone"
+                        className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-gold" />
+                        <span>{t.phone} *</span>
+                      </label>
+                      <input
+                        id="reservation-phone"
+                        type="tel"
+                        placeholder={t.phonePlaceholder}
+                        value={phone}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (errors.phone) {
+                            setErrors((prev) => ({ ...prev, phone: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-errormessage={errors.phone ? "reservation-phone-error" : undefined}
+                        className={`w-full rounded-xl border bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold ${
+                          errors.phone ? "border-red-500" : "border-gold/30"
+                        }`}
+                        required
+                      />
+                      {errors.phone ? (
+                        <p
+                          id="reservation-phone-error"
+                          role="alert"
+                          className="mt-1 text-[11px] text-red-400"
+                        >
+                          {errors.phone}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {/* Row 3: Email (Optional) */}
+                  <div>
+                    <label
+                      htmlFor="reservation-email"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-gold" />
+                      <span>{t.email}</span>
+                    </label>
+                    <input
+                      id="reservation-email"
+                      type="email"
+                      placeholder={t.emailPlaceholder}
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) {
+                          setErrors((prev) => ({ ...prev, email: undefined }));
+                        }
+                      }}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-errormessage={errors.email ? "reservation-email-error" : undefined}
+                      className={`w-full rounded-xl border bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold ${
+                        errors.email ? "border-red-500" : "border-gold/30"
+                      }`}
+                    />
+                    {errors.email ? (
+                      <p
+                        id="reservation-email-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-red-400"
+                      >
+                        {errors.email}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Notes / Special Requests */}
+                  <div>
+                    <label
+                      htmlFor="reservation-notes"
+                      className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-sand/90"
+                    >
+                      <Utensils className="h-3.5 w-3.5 text-gold" />
+                      <span>{t.notes}</span>
+                    </label>
+                    <textarea
+                      id="reservation-notes"
+                      rows={2}
+                      maxLength={RESERVATION_RULES.MAX_NOTES_LENGTH}
+                      placeholder={t.notesPlaceholder}
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      className="w-full rounded-xl border border-gold/30 bg-[#1A1613] px-3 py-2 text-sm text-sand placeholder:text-sand/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                    />
+                  </div>
+
+                  {/* Submit Button & Reassurance */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold via-amber-500 to-gold py-3.5 text-center text-sm font-bold uppercase tracking-wider text-ink shadow-lg transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-[#120F0D]"
+                    >
+                      <PartyPopper className="h-4 w-4 text-ink transition-transform group-hover:rotate-12" />
+                      <span>{t.confirmBtn}</span>
+                    </button>
+
+                    <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-sand/60">
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                      <span>{t.guarantee}</span>
+                    </p>
+                  </div>
+                </form>
               </div>
-            </div>
-          )}
-        </motion.div>
-      </div>
+            ) : (
+              /* Success Confirmation Screen */
+              <div className="py-6 text-center space-y-5" aria-live="polite">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                  <CheckCircle2 className="h-9 w-9" />
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-heading text-2xl font-bold text-white md:text-3xl">
+                    {t.successTitle}
+                  </h3>
+                  <p className="mx-auto max-w-md text-sm leading-relaxed text-sand/85">
+                    {t.successText}
+                  </p>
+                </div>
+
+                {/* Booking Summary Card */}
+                <div className="mx-auto max-w-sm rounded-2xl border border-gold/30 bg-black/40 p-4 text-left font-mono text-xs space-y-2 text-sand/90">
+                  <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                    <span className="text-sand/60">{t.detailName}</span>
+                    <span className="font-bold text-white">{name}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                    <span className="text-sand/60">{t.detailGuests}</span>
+                    <span className="font-bold text-gold">
+                      {guests} {guests === 1 ? t.personSingular : t.personPlural}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                    <span className="text-sand/60">{t.detailDateTime}</span>
+                    <span className="font-bold text-white">
+                      {date} à {time}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                    <span className="text-sand/60">{t.detailZone}</span>
+                    <span className="text-sand/90">
+                      {zone === "dining"
+                        ? t.zoneDining
+                        : zone === "terrace"
+                        ? t.zoneTerrace
+                        : t.zonePrivate}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                    <span className="text-sand/60">{t.detailPhone}</span>
+                    <span className="text-white">{phone}</span>
+                  </div>
+                  {email ? (
+                    <div className="flex justify-between border-b border-gold/20 pb-1.5">
+                      <span className="text-sand/60">{t.detailEmail}</span>
+                      <span className="text-white">{email}</span>
+                    </div>
+                  ) : null}
+                  {preselectedDish ? (
+                    <div className="flex justify-between">
+                      <span className="text-sand/60">{t.detailDish}</span>
+                      <span className="text-gold font-semibold">{preselectedDish}</span>
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleAddToCalendar}
+                    className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-gold/50 bg-gold/15 px-5 py-2.5 text-xs font-bold text-gold hover:bg-gold/25 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
+                  >
+                    <CalendarPlus className="h-4 w-4" />
+                    <span>{t.addToCal}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w-full sm:w-auto rounded-xl bg-gold px-6 py-2.5 text-xs font-bold text-ink hover:bg-amber-400 transition-colors focus:outline-none focus:ring-2 focus:ring-gold"
+                  >
+                    {t.close}
+                  </button>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      ) : null}
     </AnimatePresence>
   );
 }

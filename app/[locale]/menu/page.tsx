@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -8,6 +9,7 @@ import { getDictionary } from "@/lib/i18n";
 import { isValidLocale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/seo";
 import { MenuInteractiveView } from "@/components/menu/MenuInteractiveView";
+import { MenuSkeleton } from "@/components/menu/MenuSkeleton";
 
 interface MenuPageProps {
   params: Promise<{
@@ -64,11 +66,13 @@ export default async function MenuPage({ params }: MenuPageProps) {
 
       <section className="px-4 md:px-6">
         <div className="mx-auto w-full max-w-7xl">
-          <MenuInteractiveView
-            categories={menuCategories}
-            locale={locale}
-            preOrderLabel={dictionary.badges.preOrder}
-          />
+          <Suspense fallback={<MenuSkeleton />}>
+            <MenuInteractiveView
+              categories={menuCategories}
+              locale={locale}
+              preOrderLabel={dictionary.badges.preOrder}
+            />
+          </Suspense>
         </div>
       </section>
     </div>

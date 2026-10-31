@@ -43,19 +43,21 @@ const pushToApi = (payload: TrackPayload) => {
     timestamp: new Date().toISOString()
   });
 
+  const trackEndpoint = "/sitewebcouscousbabel/api/track";
+
   if (typeof navigator !== "undefined" && navigator.sendBeacon) {
     const blob = new Blob([body], { type: "application/json" });
-    navigator.sendBeacon("/api/track", blob);
+    navigator.sendBeacon(trackEndpoint, blob);
     return;
   }
 
-  void fetch("/api/track", {
+  void fetch(trackEndpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
     body
-  });
+  }).catch(() => {});
 };
 
 export const trackConversion = (payload: TrackPayload) => {

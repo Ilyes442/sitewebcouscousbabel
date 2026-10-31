@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { trackConversion } from "@/lib/analytics";
+import { CheckCircle2, Send } from "lucide-react";
 
 interface ContactFormProps {
   locale: Locale;
@@ -20,9 +21,9 @@ interface ContactFormProps {
 }
 
 const successMessageByLocale: Record<Locale, string> = {
-  fr: "✓ Votre demande de réservation / commande a bien été transmise à Couscous Babel. Nous vous recontactons très rapidement pour confirmer l'horaire de retrait.",
-  en: "✓ Your takeaway order / inquiry has been received by Couscous Babel. We will contact you shortly to confirm pickup time.",
-  ar: "✓ تم استلام طلبكم بنجاح لدى كسكس بابل. سنتواصل معكم قريباً لتأكيد موعد الاستلام."
+  fr: "✓ Votre demande a bien été reçue par l'équipe Couscous Babel. Nous vous recontactons au plus vite pour confirmer votre commande !",
+  en: "✓ Your request has been successfully received by Couscous Babel. We will contact you shortly to confirm your order!",
+  ar: "✓ تم استلام طلبكم بنجاح لدى كسكس بابل. سنتواصل معكم هاتفياً في أقرب وقت لتأكيد الطلب !"
 };
 
 const dishFieldLabel: Record<Locale, string> = {
@@ -39,46 +40,75 @@ const guestsFieldLabel: Record<Locale, string> = {
 
 export function ContactForm({ locale, labels, placeholders }: ContactFormProps) {
   const [sent, setSent] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [specialty, setSpecialty] = useState("couscous-royal");
+  const [guests, setGuests] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setSent(true);
+
+    try {
+      const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isReducedMotion) {
+        const confetti = (await import("canvas-confetti")).default;
+        confetti({
+          particleCount: 60,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ["#D4AF37", "#10B981", "#F59E0B"]
+        });
+      }
+    } catch {
+      // Graceful fallback
+    }
+
+    trackConversion({
+      event: "form_submit",
+      label: "contact_form",
+      page: "contact",
+      locale
+    });
+  };
 
   return (
-    <form
-      className="mt-6 grid gap-4 md:grid-cols-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        setSent(true);
-        trackConversion({
-          event: "form_submit",
-          label: "contact_form",
-          page: "contact",
-          locale
-        });
-      }}
-    >
+    <form className="mt-6 grid gap-4 md:grid-cols-2" onSubmit={handleSubmit}>
       <label className="space-y-2">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.name} *</span>
         <input
           type="text"
           name="name"
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
           placeholder={labels.name}
           required
         />
       </label>
+
       <label className="space-y-2">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.phone} *</span>
         <input
           type="tel"
           name="phone"
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
           placeholder={placeholders.phone}
           required
         />
       </label>
+
       <label className="space-y-2">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{dishFieldLabel[locale]}</span>
         <select
           name="specialty"
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={specialty}
+          onChange={(e) => setSpecialty(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
         >
           <option value="couscous-royal">Couscous Royal / Merguez</option>
           <option value="couscous-poulet">Couscous Poulet / Légumes</option>
@@ -88,46 +118,59 @@ export function ContactForm({ locale, labels, placeholders }: ContactFormProps) 
           <option value="evenement">Commande groupe / Événement familial</option>
         </select>
       </label>
+
       <label className="space-y-2">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{guestsFieldLabel[locale]}</span>
         <input
           type="text"
           name="guests"
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={guests}
+          onChange={(e) => setGuests(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
           placeholder="Ex: 4 personnes — Samedi 19h30"
         />
       </label>
+
       <label className="space-y-2 md:col-span-2">
         <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.email}</span>
         <input
           type="email"
           name="email"
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
           placeholder={placeholders.email}
         />
       </label>
+
       <label className="space-y-2 md:col-span-2">
-        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.message}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-clay">{labels.message} *</span>
         <textarea
           name="message"
           rows={4}
-          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-gold"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className="w-full rounded-xl border border-gold/35 bg-white px-4 py-3 text-base text-ink outline-none transition-shadow focus:ring-2 focus:ring-gold"
           placeholder="Précisez vos plats, le jour et l'heure souhaités pour le retrait..."
           required
         />
       </label>
-      <div className="md:col-span-2">
+
+      <div className="md:col-span-2 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="rounded-full bg-gold px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink shadow transition-colors hover:bg-saffron"
+          className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink shadow transition-all hover:bg-saffron active:scale-95"
         >
-          {labels.submit}
+          <Send className="h-4 w-4" />
+          <span>{labels.submit}</span>
         </button>
       </div>
+
       {sent ? (
-        <p className="md:col-span-2 rounded-xl border border-gold/40 bg-gold/15 px-4 py-3.5 text-sm font-medium text-ink">
-          {successMessageByLocale[locale]}
-        </p>
+        <div className="md:col-span-2 flex items-center gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-50 p-4 text-emerald-900 shadow-sm" aria-live="polite">
+          <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0" />
+          <p className="text-sm font-semibold">{successMessageByLocale[locale]}</p>
+        </div>
       ) : null}
     </form>
   );
