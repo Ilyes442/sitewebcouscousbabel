@@ -30,31 +30,29 @@ Assign tasks by role name (e.g. `assignee='developer'`). The system routes to th
 
 ## Active Discussions
 
-- `[t_76e84a7c]` Validation de l'atteinte de la stop condition et clôture du  (steps 1/30, discussing)
+- `[t_32e4b17f]` Clôture définitive du projet couscousbabel-refonte suite à l (steps 0/30, discussing)
 
 ## Kanban Summary
 
-- Triage: 0 | Todo: 7 | Ready (queued): 0 | Running: 2 | Blocked: 0 | In review: 0 | Done: 39
+- Triage: 0 | Todo: 3 | Ready (queued): 0 | Running: 3 | Blocked: 0 | In review: 0 | Done: 50
 
 **Todo tasks:**
-- `t_d91c19b2` assignee=web-dev — Créer un commit atomique propre scellant les 94 fichiers de 
 - `t_241b08b2` assignee=web-devops — Vérifier l'intégrité du build de production Next.js et assur
 - `t_ba5ad712` assignee=web-reviewer — Revoir la conformité des livrables et attester que la stop c
-- `t_1d97d05c` assignee=web-devops — Reconstruire le build de production aligné sur le HEAD conso
-- `t_6b5dcfb3` assignee=web-tester — Rédiger le rapport d'audit formel d'agrément utilisateur (do
-- ... +2 more
+- `t_32e4b17f` assignee=web-lead — [Motion] Clôture définitive du projet couscousbabel-refonte 
 
 **Running tasks:**
-- `t_7a19ae5a` assignee=web-tester — Réaliser et formaliser l'audit UX d'agrément utilisateur dan
-- `t_06d9b3ae` assignee=web-dev — Structurer, commiter atomiquement les 94 fichiers modifiés/s
+- `t_d91c19b2` assignee=web-dev — Créer un commit atomique propre scellant les 94 fichiers de 
+- `t_8921fb30` assignee=web-lead — Constater la résolution des 3 écarts (Git propre, prod align
+- `t_fe9174b6` assignee=web-devops — Effectuer une dernière vérification de supervision et pérenn
 
-**Last heartbeat:** 2026-10-31T06:23:20.255175+00:00
+**Last heartbeat:** 2026-10-31T06:34:35.209378+00:00
 
 ## Recent Decisions
 
 - `[t_4d3ebf2b]` ✅ Clôture couscousbabel-refonte : audit UX formel et commit re
 - `[t_5bd23107]` ✅ Phase finale couscousbabel : combler les écarts (audit UX, c
-- `[t_7d2a37c8]` ✅ Refonte complète UX et stack moderne de pointe pour Couscous
+- `[t_76e84a7c]` ✅ Validation de l'atteinte de la stop condition et clôture du 
 
 ## Workflow
 
