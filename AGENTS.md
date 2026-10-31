@@ -30,16 +30,31 @@ Assign tasks by role name (e.g. `assignee='developer'`). The system routes to th
 
 ## Active Discussions
 
-- `[t_7d2a37c8]` Refonte complète UX et stack moderne de pointe pour Couscous (steps 11/20, discussing)
+- `[t_76e84a7c]` Validation de l'atteinte de la stop condition et clôture du  (steps 0/30, discussing)
 
 ## Kanban Summary
 
-- Triage: 0 | Todo: 1 | Ready (queued): 0 | Running: 0 | Blocked: 0 | In review: 0 | Done: 0
+- Triage: 0 | Todo: 7 | Ready (queued): 0 | Running: 2 | Blocked: 0 | In review: 0 | Done: 39
 
 **Todo tasks:**
-- `t_7d2a37c8` assignee=web-lead — [Motion] Refonte complète UX et stack moderne de pointe pour
+- `t_d91c19b2` assignee=web-dev — Créer un commit atomique propre scellant les 94 fichiers de 
+- `t_241b08b2` assignee=web-devops — Vérifier l'intégrité du build de production Next.js et assur
+- `t_ba5ad712` assignee=web-reviewer — Revoir la conformité des livrables et attester que la stop c
+- `t_1d97d05c` assignee=web-devops — Reconstruire le build de production aligné sur le HEAD conso
+- `t_6b5dcfb3` assignee=web-tester — Rédiger le rapport d'audit formel d'agrément utilisateur (do
+- ... +2 more
 
-**Last heartbeat:** 2026-10-30T21:12:53.347731+00:00
+**Running tasks:**
+- `t_7a19ae5a` assignee=web-tester — Réaliser et formaliser l'audit UX d'agrément utilisateur dan
+- `t_06d9b3ae` assignee=web-dev — Structurer, commiter atomiquement les 94 fichiers modifiés/s
+
+**Last heartbeat:** 2026-10-31T06:12:18.302136+00:00
+
+## Recent Decisions
+
+- `[t_4d3ebf2b]` ✅ Clôture couscousbabel-refonte : audit UX formel et commit re
+- `[t_5bd23107]` ✅ Phase finale couscousbabel : combler les écarts (audit UX, c
+- `[t_7d2a37c8]` ✅ Refonte complète UX et stack moderne de pointe pour Couscous
 
 ## Workflow
 
