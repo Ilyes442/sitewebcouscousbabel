@@ -15,6 +15,12 @@
   border-color: rgba(103, 77, 43, 0.18);
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 body {
   min-height: 100vh;
   font-family: var(--font-cormorant), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

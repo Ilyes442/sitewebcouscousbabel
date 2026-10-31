@@ -1,5 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0D0A08"
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://couscous-babel.fr"),
