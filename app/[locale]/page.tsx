@@ -19,6 +19,7 @@ import {
 import { getDictionary } from "@/lib/i18n";
 import { isValidLocale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/seo";
+import { ChefSuggestionsEncart } from "@/components/menu/ChefSuggestionsEncart";
 
 interface HomePageProps {
   params: Promise<{
@@ -214,6 +215,11 @@ export default async function HomePage({ params }: HomePageProps) {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Restaurant News & Daily Specials Section */}
+      <section className="px-4 md:px-6">
+        <ChefSuggestionsEncart locale={locale} variant="compact" />
       </section>
 
       {/* Authenticity & Practical Hours */}

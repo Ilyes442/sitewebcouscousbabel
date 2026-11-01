@@ -55,7 +55,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
         <div className="flex items-center justify-between gap-2 lg:gap-4">
           <Link
             href={localizedPath("")}
-            className="group flex items-center gap-2.5 sm:gap-3.5 shrink-0"
+            className="group flex items-center gap-2.5 sm:gap-3.5 shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             onClick={() => setIsMobileOpen(false)}
           >
             <div className="relative h-10 w-28 sm:h-12 sm:w-32 shrink-0 overflow-hidden rounded-full border border-gold/50 bg-[#1A1512] p-0.5 shadow-sm">
@@ -83,7 +83,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                 key={item.href}
                 href={localizedPath(item.href)}
                 className={cn(
-                  "text-[11px] xl:text-xs font-semibold uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors",
+                  "rounded-md px-1 py-0.5 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
                   isActive(item.href)
                     ? "text-amber-300 font-bold drop-shadow-sm"
                     : "text-sand/90 hover:text-amber-300"
@@ -98,14 +98,14 @@ export function Header({ locale, dictionary }: HeaderProps) {
             <LanguageSwitcher locale={locale} />
             <Link
               href={businessInfo.callHref}
-              className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 px-3 py-1.5 xl:px-3.5 xl:py-2 text-[11px] xl:text-xs font-semibold tracking-wide text-sand whitespace-nowrap transition-colors hover:bg-gold/15"
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 px-3 py-1.5 xl:px-3.5 xl:py-2 text-[11px] xl:text-xs font-semibold tracking-wide text-sand whitespace-nowrap transition-colors hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <Phone className="h-3.5 w-3.5 text-amber-300 shrink-0" />
               <span className="whitespace-nowrap">{businessInfo.phone}</span>
             </Link>
             <button
               onClick={() => setIsReservationOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-3 py-1.5 xl:px-4 xl:py-2 text-[11px] xl:text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-105 transition-transform whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-3 py-1.5 xl:px-4 xl:py-2 text-[11px] xl:text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-105 transition-transform whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <CalendarCheck className="h-3.5 w-3.5 shrink-0" />
               <span className="whitespace-nowrap">{locale === "ar" ? "حجز طاولة" : locale === "en" ? "Book Table" : "Réserver"}</span>
@@ -119,7 +119,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 text-sand lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 text-sand lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             onClick={() => setIsMobileOpen((current) => !current)}
             aria-label="Toggle menu"
           >
@@ -157,7 +157,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                       href={localizedPath(item.href)}
                       onClick={() => setIsMobileOpen(false)}
                       className={cn(
-                        "rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
+                        "rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
                         isActive(item.href)
                           ? "bg-gold/20 text-amber-300 font-bold"
                           : "text-sand/85 hover:bg-white/5 hover:text-sand"
@@ -174,7 +174,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                       setIsMobileOpen(false);
                       setIsReservationOpen(true);
                     }}
-                    className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink shadow-md"
+                    className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold to-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                   >
                     <CalendarCheck className="h-3.5 w-3.5" />
                     <span>{locale === "ar" ? "حجز طاولة" : locale === "en" ? "Book Table" : "Réserver"}</span>

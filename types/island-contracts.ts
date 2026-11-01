@@ -175,10 +175,16 @@ export const RESERVATION_RULES = {
   MIN_NAME_LENGTH: 2,
   MAX_NOTES_LENGTH: 500,
   PHONE_REGEX: /^(?:(?:\+|00)\d{1,3}[\s.-]*)?\d{9,14}$/,
-  EMAIL_REGEX: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  EMAIL_REGEX: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 } as const;
 
 /**
  * Contrat de signature pour l'import dynamique de canvas-confetti
  */
 export type ConfettiTriggerFn = () => Promise<void>;
+
+// ==========================================
+// 3. Tunnel Stepper Contracts
+// ==========================================
+
+export * from "@/lib/contracts/tunnel";

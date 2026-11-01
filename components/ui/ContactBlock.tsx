@@ -20,13 +20,19 @@ export function ContactBlock({ labels }: ContactBlockProps) {
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay">{labels.phone}</p>
-          <Link href={businessInfo.callHref} className="text-lg font-semibold text-ink hover:text-clay">
+          <Link
+            href={businessInfo.callHref}
+            className="inline-block rounded text-lg font-semibold text-ink hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+          >
             {businessInfo.phone}
           </Link>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-clay">{labels.email}</p>
-          <Link href={businessInfo.emailHref} className="text-lg font-semibold text-ink hover:text-clay">
+          <Link
+            href={businessInfo.emailHref}
+            className="inline-block rounded text-lg font-semibold text-ink hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+          >
             {businessInfo.email}
           </Link>
         </div>
@@ -39,7 +45,7 @@ export function ContactBlock({ labels }: ContactBlockProps) {
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-gold/45 px-3 py-1 text-sm font-semibold tracking-[0.1em] text-ink transition-colors hover:bg-gold/15"
+                className="rounded-full border border-gold/45 px-3 py-1 text-sm font-semibold tracking-[0.1em] text-ink transition-colors hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               >
                 {social.name}
               </Link>

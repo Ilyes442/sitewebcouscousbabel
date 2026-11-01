@@ -36,7 +36,7 @@ export function MobileStickyActions({
                   locale
                 })
               }
-              className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors"
+              className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <Phone className="h-4 w-4 text-amber-300 mb-0.5" />
               <span>{dictionary.buttons.call}</span>
@@ -46,7 +46,7 @@ export function MobileStickyActions({
             <button
               type="button"
               onClick={() => setIsReservationOpen(true)}
-              className="flex flex-col items-center justify-center rounded-xl bg-gradient-to-r from-gold to-amber-500 py-2 text-[10px] font-bold uppercase tracking-wider text-ink shadow-md"
+              className="flex flex-col items-center justify-center rounded-xl bg-gradient-to-r from-gold to-amber-500 py-2 text-[10px] font-bold uppercase tracking-wider text-ink shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <CalendarCheck className="h-4 w-4 text-ink mb-0.5" />
               <span>{locale === "ar" ? "حجز طاولة" : locale === "en" ? "Book" : "Réserver"}</span>
@@ -55,7 +55,7 @@ export function MobileStickyActions({
             {/* Menu */}
             <Link
               href={`/${locale}/menu`}
-              className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors"
+              className="flex flex-col items-center justify-center rounded-xl border border-gold/30 bg-[#16120F] py-2 text-[10px] font-semibold uppercase tracking-wider text-sand hover:bg-gold/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               <UtensilsCrossed className="h-4 w-4 text-amber-300 mb-0.5" />
               <span>{dictionary.nav.menu}</span>

@@ -18,10 +18,10 @@ interface CTAButtonProps {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    "bg-gold text-ink hover:bg-saffron focus-visible:ring-gold/70 shadow-[0_10px_25px_-12px_rgba(40,30,15,0.9)]",
+    "bg-gold text-ink hover:bg-saffron focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink shadow-[0_10px_25px_-12px_rgba(40,30,15,0.9)]",
   secondary:
-    "bg-transparent text-sand border border-gold/60 hover:bg-gold/15 focus-visible:ring-gold/70",
-  dark: "bg-ink text-sand border border-gold/40 hover:bg-abyss focus-visible:ring-gold/70"
+    "bg-transparent text-sand border border-gold/60 hover:bg-gold/15 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+  dark: "bg-ink text-sand border border-gold/40 hover:bg-abyss focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
 };
 
 export function CTAButton({

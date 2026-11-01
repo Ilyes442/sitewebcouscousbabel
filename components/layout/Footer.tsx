@@ -54,7 +54,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
               <li key={link.path}>
                 <Link
                   href={`/${locale}${link.path}`}
-                  className="text-lg text-sand/85 transition-colors hover:text-amber-300"
+                  className="inline-block rounded text-lg text-sand/85 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
                   {link.label}
                 </Link>
@@ -73,7 +73,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
           </p>
           <Link
             href={businessInfo.callHref}
-            className="block text-lg text-sand/90 transition-colors hover:text-amber-300"
+            className="inline-block rounded text-lg text-sand/90 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {businessInfo.phone}
           </Link>
@@ -82,18 +82,27 @@ export function Footer({ locale, dictionary }: FooterProps) {
           </p>
           <Link
             href={businessInfo.emailHref}
-            className="block text-lg text-sand/90 transition-colors hover:text-amber-300"
+            className="inline-block rounded text-lg text-sand/90 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {businessInfo.email}
           </Link>
         </div>
       </div>
       <div className="relative z-10 border-t border-gold/20">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-sm text-sand/70 md:flex-row md:items-center md:justify-between md:px-6">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-5 text-sm text-sand/70 md:flex-row md:items-center md:justify-between md:px-6">
           <p>
             © {year} Couscous Babel. {dictionary.footer.rights}
           </p>
-          <p>{businessInfo.address}</p>
+          <div className="flex flex-wrap items-center gap-4 text-xs md:text-sm">
+            <Link
+              href={`/${locale}/legal`}
+              className="rounded text-sand/85 underline-offset-4 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              {dictionary.footer.legalNotice || "Mentions Légales & RGPD"}
+            </Link>
+            <span className="hidden text-gold/40 md:inline">•</span>
+            <p className="text-sand/70">{businessInfo.address}</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -100,6 +100,11 @@ const routes: RouteConfig[] = [
     priority: 0.75,
     getImages: getAboutImages,
   },
+  {
+    route: "/legal",
+    changeFrequency: "monthly",
+    priority: 0.5,
+  },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

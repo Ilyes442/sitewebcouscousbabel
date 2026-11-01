@@ -12,6 +12,7 @@ import { buildCompleteGraph, getDefaultGeneratorContext } from "@/lib/seo/schema
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MenuInteractiveView } from "@/components/menu/MenuInteractiveView";
 import { MenuSkeleton } from "@/components/menu/MenuSkeleton";
+import { ChefSuggestionsEncart } from "@/components/menu/ChefSuggestionsEncart";
 
 interface MenuPageProps {
   params: Promise<{
@@ -66,6 +67,11 @@ export default async function MenuPage({ params }: MenuPageProps) {
             </div>
           </div>
         </FadeIn>
+      </section>
+
+      {/* Encart Suggestions du moment & Fraîcheur de la carte */}
+      <section className="px-4 md:px-6">
+        <ChefSuggestionsEncart locale={locale} variant="full" />
       </section>
 
       <section className="px-4 md:px-6">

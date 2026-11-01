@@ -72,6 +72,25 @@ export const en: Dictionary = {
     infoLine:
       "Some specialties are available by pre-order to ensure freshness and quality."
   },
+  suggestions: {
+    kicker: "Chef's Specials & Freshness",
+    title: "Today's Specials & Seasonal Creations",
+    subtitle:
+      "Daily creations slow-cooked every morning based on the freshest local market ingredients.",
+    freshnessBadge: "Fresh & Homemade",
+    freshnessTitle: "Our Freshness Commitment",
+    freshnessSubtitle:
+      "Hand-rolled semolina, market-fresh vegetables, and daily broths: our authentic culinary promise.",
+    newsKicker: "Restaurant News",
+    newsTitle: "Today's Specials & Fresh Arrivals",
+    newsSubtitle:
+      "Discover our seasonal specialties freshly prepared to order each week.",
+    availableToday: "Available today",
+    orderDirect: "Order this special",
+    callToReserve: "Call to reserve",
+    viewFreshSpecials: "View seasonal specials",
+    dailyMarketBadge: "Fresh local market arrival"
+  },
   galleryPage: {
     heroTitle: "Visual gallery",
     heroSubtitle:
@@ -147,7 +166,83 @@ export const en: Dictionary = {
   },
   footer: {
     tagline: "Takeaway couscous and oriental specialties in Montauban",
-    rights: "All rights reserved."
+    rights: "All rights reserved.",
+    legalNotice: "Legal Notice & Privacy"
+  },
+  legalPage: {
+    heroTitle: "Legal Notice & Privacy Policy",
+    heroSubtitle:
+      "Transparency, GDPR compliance and security: our commitments to protecting your personal data and informing users.",
+    lastUpdated: "Last updated: November 1, 2026",
+    tableOfContentsTitle: "Legal & Compliance Overview",
+    backHome: "Back to Home",
+    cnilNotice: "In case of dispute, you may contact the French supervisory authority (CNIL) at www.cnil.fr.",
+    sections: [
+      {
+        id: "editeur",
+        title: "1. Legal Notice & Website Publisher",
+        content: [
+          "The website couscous-babel.fr is published by Couscous Babel, a traditional oriental restaurant and takeaway establishment.",
+          "Registered address: 671 Avenue Jean Moulin, 82000 Montauban, France.",
+          "Phone: +33 6 21 30 65 10.",
+          "Email address: babel82000@hotmail.com.",
+          "Publication Director: Management of Couscous Babel."
+        ]
+      },
+      {
+        id: "hebergeur",
+        title: "2. Website Hosting",
+        content: [
+          "The website couscous-babel.fr is hosted by Vercel Inc., located at 440 N Barranca Ave #4133, Covina, CA 91723, USA (https://vercel.com).",
+          "The hosting infrastructure benefits from continuous monitoring and encrypted SSL/TLS transmission protocols (HTTPS)."
+        ]
+      },
+      {
+        id: "propriete-intellectuelle",
+        title: "3. Intellectual Property & Copyright",
+        content: [
+          "All graphic design elements, photographs, texts, recipes, logos, visual identities, and source code composing this site are the exclusive property of Couscous Babel or are used under licensed agreements.",
+          "Any partial or total reproduction, representation, distribution, or alteration of content without prior express written authorization from Couscous Babel is strictly prohibited and constitutes an infringement punishable by law."
+        ]
+      },
+      {
+        id: "rgpd-donnees",
+        title: "4. Personal Data Protection (GDPR / RGPD)",
+        content: [
+          "In accordance with the General Data Protection Regulation (EU GDPR 2016/679) and applicable privacy laws, Couscous Babel is committed to ensuring the protection, confidentiality, and security of all personal data.",
+          "Data Controller: Couscous Babel, represented by its management, reachable at 671 Avenue Jean Moulin, 82000 Montauban and by email at babel82000@hotmail.com.",
+          "Collected Data: During your interactions on our website (contact form, booking request or telephone calls), the following data may be gathered: first name, last name, phone number, email address, requested date/time slot, and any details included in your messages.",
+          "Purposes & Legal Bases: Processing is conducted solely for organizing and confirming orders and table bookings (Art. 6.1.b - pre-contractual and contractual measures), answering information requests (Art. 6.1.a - consent), and maintaining technical fraud prevention (Art. 6.1.f - legitimate interest).",
+          "Recipients & No Data Resale: Collected information is reserved strictly for authorized Couscous Babel staff. No personal information is ever sold, leased, traded, or transferred to third parties for commercial advertising or marketing.",
+          "Retention Period: Contact and booking data is retained for the duration strictly necessary for client relationship management, capped at a maximum of 3 years following the last active communication."
+        ]
+      },
+      {
+        id: "droits-utilisateurs",
+        title: "5. User Rights & Supervisory Authority (CNIL)",
+        content: [
+          "Under Articles 15 through 22 of the GDPR, you have the right to access, rectify, erase ('right to be forgotten'), restrict processing, port your data, and object to processing on legitimate grounds.",
+          "To exercise these rights, simply email babel82000@hotmail.com or send postal mail to Couscous Babel, 671 Avenue Jean Moulin, 82000 Montauban, stating your exact request.",
+          "If you consider that your rights have not been respected, you retain the legal right to lodge a complaint with the French supervisory authority, the CNIL: www.cnil.fr (3 Place de Fontenoy - TSA 80715 - 75334 Paris Cedex 07)."
+        ]
+      },
+      {
+        id: "cookies",
+        title: "6. Cookies & Technical Trackers",
+        content: [
+          "Our website applies data minimization principles: we do not use any third-party advertising cookies, behavioural trackers, or marketing analytics.",
+          "Only essential technical cookies strictly necessary for core functionality (such as remembering your chosen language 'locale' or form state) are utilized, which are exempt from prior consent under CNIL guidelines."
+        ]
+      },
+      {
+        id: "securite-serveur",
+        title: "7. Technical Security & Hardened HTTP Headers",
+        content: [
+          "Couscous Babel enforces industry-standard technical and organizational security measures: end-to-end TLS encryption (HTTPS), hardened HTTP security headers (strict Content Security Policy, X-Frame-Options DENY, X-Content-Type-Options nosniff, and strict Referrer-Policy).",
+          "All submitted form inputs undergo rigorous server-side validation and sanitization to prevent tampering or data injection."
+        ]
+      }
+    ]
   },
   meta: {
     siteName: "Couscous Babel",
@@ -190,6 +285,11 @@ export const en: Dictionary = {
         title: "About Couscous Babel",
         description:
           "The story and values behind Couscous Babel, a family-oriented oriental restaurant in Montauban."
+      },
+      legal: {
+        title: "Legal Notice & GDPR Privacy Policy",
+        description:
+          "Legal notice, publisher, hosting information and GDPR personal data protection policy for Couscous Babel in Montauban."
       }
     }
   }

@@ -40,7 +40,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
             document.cookie = `locale=${target}; path=/; max-age=31536000; samesite=lax`;
           }}
           className={cn(
-            "rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300",
+            "rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
             locale === target
               ? "bg-gold text-ink"
               : "text-sand/80 hover:bg-gold/20 hover:text-sand"

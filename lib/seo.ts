@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/lib/i18n";
 import { defaultLocale, isValidLocale, locales, type Locale } from "@/lib/i18n/config";
 
-export type PageKey = "home" | "menu" | "gallery" | "reviews" | "contact" | "about";
+export type PageKey = "home" | "menu" | "gallery" | "reviews" | "contact" | "about" | "legal";
 
 export const pagePath: Record<PageKey, string> = {
   home: "",
@@ -10,7 +10,8 @@ export const pagePath: Record<PageKey, string> = {
   gallery: "/gallery",
   reviews: "/reviews",
   contact: "/contact",
-  about: "/about"
+  about: "/about",
+  legal: "/legal"
 };
 
 export const ogLocaleMap: Record<Locale, string> = {
@@ -110,6 +111,17 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
       fr: "Histoire de famille et savoir-faire traditionnel oriental — Couscous Babel",
       en: "Family history and traditional oriental culinary craft — Couscous Babel",
       ar: "تاريخ عائلي وتراث طهي شرقي عريق — كسكس بابل"
+    }
+  },
+  legal: {
+    url: "/images/gallery/ambiance-service.jpg",
+    width: 1280,
+    height: 960,
+    type: "image/jpeg",
+    alt: {
+      fr: "Mentions Légales et Politique de Confidentialité RGPD — Couscous Babel Montauban",
+      en: "Legal Notice and GDPR Privacy Policy — Couscous Babel Montauban",
+      ar: "الإشعار القانوني وسياسة الخصوصية وحماية البيانات — كسكس بابل مونتوبان"
     }
   }
 };

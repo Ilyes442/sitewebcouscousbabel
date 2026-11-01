@@ -1,26 +1,36 @@
 # Project Context
 
-**Project:** couscousbabel-seo
-**Goal:** Optimisation SEO globale approfondie et harmonisation visuelle / UX complète du site Couscous Babel
+**Project:** couscousbabel-audit-critique
+**Goal:** Audit permanent indépendant et notation sur 100 de Couscous Babel (UX, Perf, UI, Contenu, A11y, SEO, Sécurité)
 **Status:** active
+
+## Description
+
+Cellule critique autonome analysant impartialement la conformité technique, l'accessibilité WCAG, l'utilisabilité et la stabilité de l'expérience utilisateur.
 
 ## Stop Condition
 
-The project should stop when: Balises meta/openGraph/schema.org déployées, sitemap et robots optimisés, maillage et mots-clés enrichis, et finitions visuelles validées par QA.
+The project should stop when: Notation exhaustive sur 100 points établie, rapport documenté et recommandations prioritaires livrées.
 If the stop condition appears to be met, the leader should raise a motion for the team to vote on whether to stop.
+
+**Heartbeat Member:** critique-lead (woken every 10 min)
 
 ## Team Members
 
 | Profile Name | Role | Responsibilities |
 |---|---|---|
-| web-lead | leader — Team Leader | Project management, discussion chair, heartbeat, task dispatch |
-| web-architect | architect — Architect | System design, API contracts, technology selection, trade-off analysis |
-| web-dev | developer — Developer | Implementation, bug fixes, refactoring, dependency management |
-| web-reviewer | reviewer — Reviewer | Code review, security review, spec conformance, edge cases |
-| web-tester | tester — Tester | Test strategy, automated tests, bug verification, regression coverage |
-| web-devops | devops — DevOps | CI/CD, containerization, deployment, monitoring, infrastructure |
+| critique-lead (heartbeat) | leader — Auditeur Principal & Notateur | Project management, discussion chair, heartbeat, task dispatch |
+| critique-ux-a11y | ux_a11y_auditor — Auditeur UX / Accessibilité | Auditeur UX / Accessibilité |
+| critique-perf-sec | perf_sec_auditor — Analyste Perf & Sécurité | Analyste Perf & Sécurité |
+| critique-seo-content | seo_content_auditor — Évaluateur SEO & Contenu | Évaluateur SEO & Contenu |
 
 Assign tasks by role name (e.g. `assignee='developer'`). The system routes to the correct worker automatically.
+
+## Kanban Summary
+
+- Triage: 0 | Todo: 0 | Ready (queued): 0 | Running: 0 | Blocked: 0 | In review: 0 | Done: 0
+
+**Last heartbeat:** 2026-11-01T15:39:48.914786+00:00
 
 ## Workflow
 

@@ -120,7 +120,9 @@ def http_get(url: str, timeout: float = TIMEOUT) -> Tuple[int, float, Dict[str, 
     try:
         with urllib.request.urlopen(req, timeout=timeout) as response:
             latency_ms = round((time.time() - t0) * 1000, 2)
-            headers = {k.lower(): v for k, v in response.info().items()}
+            headers = {}
+            for k in response.headers.keys():
+                headers[k.lower()] = ", ".join(response.headers.get_all(k))
             body = response.read(65536).decode("utf-8", errors="replace")
             return (response.status, latency_ms, headers, body)
     except urllib.error.HTTPError as e:
@@ -193,18 +195,23 @@ def probe_endpoints() -> Dict[str, Any]:
             "content_type": headers.get("content-type", ""),
         }
 
-    # 3. Static Assets check
+    # 3. Static Assets & Cache Policy check
     assets = [
         ("asset_logo", f"{APP_PREFIX}/logo-couscous-babel.svg", "svg"),
         ("asset_icon", f"{APP_PREFIX}/icon.svg", "svg"),
+        ("asset_gallery_royal", f"{APP_PREFIX}/images/gallery/couscous-royal.jpg", "jpg"),
+        ("asset_motif_flower", f"{APP_PREFIX}/motif-flower.svg", "svg"),
     ]
     for name, path, ext in assets:
         code, lat, headers, _ = http_get(f"{BASE_URL}{path}")
+        cache_control = headers.get("cache-control", "")
+        has_cache = "max-age" in cache_control
         results[name] = {
-            "ok": code == 200,
+            "ok": code == 200 and has_cache,
             "status_code": code,
             "latency_ms": lat,
             "content_type": headers.get("content-type", ""),
+            "cache_control": cache_control,
         }
 
     # 4. API Telemetry Route check (POST /api/track)

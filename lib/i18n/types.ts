@@ -7,6 +7,22 @@ interface PageMeta {
   description: string;
 }
 
+export interface LegalArticle {
+  id: string;
+  title: string;
+  content: string[];
+}
+
+export interface LegalPageContent {
+  heroTitle: string;
+  heroSubtitle: string;
+  lastUpdated: string;
+  tableOfContentsTitle: string;
+  sections: LegalArticle[];
+  backHome: string;
+  cnilNotice: string;
+}
+
 export interface Dictionary {
   localeName: string;
   nav: {
@@ -16,6 +32,7 @@ export interface Dictionary {
     reviews: string;
     contact: string;
     about: string;
+    legal?: string;
   };
   buttons: {
     order: string;
@@ -66,6 +83,22 @@ export interface Dictionary {
     heroSubtitle: string;
     infoLine: string;
   };
+  suggestions: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    freshnessBadge: string;
+    freshnessTitle: string;
+    freshnessSubtitle: string;
+    newsKicker: string;
+    newsTitle: string;
+    newsSubtitle: string;
+    availableToday: string;
+    orderDirect: string;
+    callToReserve: string;
+    viewFreshSpecials: string;
+    dailyMarketBadge: string;
+  };
   galleryPage: {
     heroTitle: string;
     heroSubtitle: string;
@@ -111,9 +144,11 @@ export interface Dictionary {
       description: string;
     }[];
   };
+  legalPage: LegalPageContent;
   footer: {
     tagline: string;
     rights: string;
+    legalNotice?: string;
   };
   meta: {
     siteName: string;
@@ -126,6 +161,7 @@ export interface Dictionary {
       reviews: PageMeta;
       contact: PageMeta;
       about: PageMeta;
+      legal: PageMeta;
     };
   };
 }
