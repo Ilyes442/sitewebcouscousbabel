@@ -121,7 +121,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-gold/30 bg-ink sm:h-80">
               <Image
                 src="/sitewebcouscousbabel/images/gallery/couscous-royal.jpg"
-                alt="Couscous Royal Maison Babel"
+                alt="Couscous Royal & Merguez - Semoule fine, viandes mijotées, merguez grillées - Restaurant Couscous Babel"
                 fill
                 className="object-cover"
                 priority
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="relative h-32 overflow-hidden rounded-2xl border border-gold/25 bg-ink">
                 <Image
                   src="/sitewebcouscousbabel/images/gallery/tajine-pruneaux.jpg"
-                  alt="Tajine poulet pruneaux amandes"
+                  alt="Tajine Poulet, Pruneaux & Amandes - Spécialité mijotée - Restaurant Couscous Babel"
                   fill
                   className="object-cover"
                 />
@@ -157,7 +157,7 @@ export default async function HomePage({ params }: HomePageProps) {
               <div className="relative h-32 overflow-hidden rounded-2xl border border-gold/25 bg-ink">
                 <Image
                   src="/sitewebcouscousbabel/images/gallery/patisseries.jpg"
-                  alt="Pâtisseries orientales"
+                  alt="Makrouts & Pâtisseries au Miel - Douceurs artisanales - Restaurant Couscous Babel"
                   fill
                   className="object-cover"
                 />
@@ -315,7 +315,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   <div className="relative h-64 bg-ink">
                     <Image
                       src={item.image}
-                      alt={item.title[locale]}
+                      alt={`${item.title[locale]} - ${item.description[locale]} - Restaurant Couscous Babel`}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"

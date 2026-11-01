@@ -174,3 +174,130 @@ test("Zero-Dependency Constraint: No external stepper packages introduced in pac
     );
   }
 });
+
+// ============================================================================
+// 4. UI IMPLEMENTATION & ACCESSIBILITY INTEGRATION TESTS
+// ============================================================================
+
+test("MenuInteractiveView Wishlist Tray: Integrates Step 1 badge, micro-progress dots, and Step 2 CTA transition", () => {
+  const compPath = path.join(rootDir, "components/menu/MenuInteractiveView.tsx");
+  const compContent = fs.readFileSync(compPath, "utf-8");
+
+  // Contract: Imports tunnel helpers
+  assert.ok(
+    compContent.includes("computeTunnelStepStates"),
+    "MenuInteractiveView must import computeTunnelStepStates from tunnel contracts"
+  );
+
+  // Contract: Step 1 badge in floating tray
+  assert.ok(
+    compContent.includes("trayStepBadge"),
+    "Floating tray must render localized step badge"
+  );
+  assert.ok(
+    compContent.includes("animate-pulse"),
+    "Step badge indicator must declare lively pulse animation"
+  );
+
+  // Contract: Connected micro-progress pastilles with 3 steps
+  assert.ok(
+    compContent.includes('title={tunnelStepStates[0].label}'),
+    "Micro-progress must display Step 1 pastille"
+  );
+  assert.ok(
+    compContent.includes('title={tunnelStepStates[1].label}'),
+    "Micro-progress must display Step 2 pastille"
+  );
+  assert.ok(
+    compContent.includes('title={tunnelStepStates[2].label}'),
+    "Micro-progress must display Step 3 pastille"
+  );
+
+  // Contract: CTA with Step 2 navigation hint and RTL-aware chevrons
+  assert.ok(
+    compContent.includes("trayNextStepHint"),
+    "CTA must indicate progression towards Step 2 (Table & Horaires)"
+  );
+  assert.ok(
+    compContent.includes("ChevronRight") && compContent.includes("ChevronLeft"),
+    "CTA must provide dynamic chevrons respecting RTL direction"
+  );
+});
+
+test("ReservationModal Stepper: Integrates accessible nav, step items, and stateful transitions", () => {
+  const modalPath = path.join(rootDir, "components/reservation/ReservationModal.tsx");
+  const modalContent = fs.readFileSync(modalPath, "utf-8");
+
+  // Contract: Imports and uses computeTunnelStepStates
+  assert.ok(
+    modalContent.includes("computeTunnelStepStates"),
+    "ReservationModal must import and execute computeTunnelStepStates"
+  );
+
+  // Contract: WAI-ARIA Semantic Structure
+  assert.ok(
+    modalContent.includes('<nav') && modalContent.includes('className="reservation-stepper'),
+    "Must wrap stepper in semantic <nav> landmark with .reservation-stepper"
+  );
+  assert.ok(
+    modalContent.includes('<ol') && modalContent.includes('role="list"'),
+    "Must wrap steps in ordered list <ol role='list'>"
+  );
+  assert.ok(
+    modalContent.includes('aria-current={isCurrent ? "step" : undefined}'),
+    "Active step must be marked with aria-current='step'"
+  );
+  assert.ok(
+    modalContent.includes('sr-only'),
+    "Screen reader contextual announcements must be present via sr-only"
+  );
+  assert.ok(
+    modalContent.includes('aria-hidden="true"'),
+    "Visual badges and separators must declare aria-hidden='true'"
+  );
+
+  // Contract: Dual invocation in form mode (currentStep=2) and success mode (currentStep=3)
+  assert.ok(
+    modalContent.includes("currentStep={2}"),
+    "Reservation form screen must instantiate TunnelStepper with currentStep=2"
+  );
+  assert.ok(
+    modalContent.includes("currentStep={3}"),
+    "Reservation success screen must instantiate TunnelStepper with currentStep=3"
+  );
+
+  // Contract: Mobile-first responsive labels
+  assert.ok(
+    modalContent.includes("sm:hidden") && modalContent.includes("hidden sm:inline"),
+    "Must toggle shortLabel on mobile and full label on larger screens"
+  );
+});
+
+test("WCAG 2.1 AA & Contrast Standards: Stepper tokens enforce high-contrast palette", () => {
+  const modalPath = path.join(rootDir, "components/reservation/ReservationModal.tsx");
+  const modalContent = fs.readFileSync(modalPath, "utf-8");
+  const menuPath = path.join(rootDir, "components/menu/MenuInteractiveView.tsx");
+  const menuContent = fs.readFileSync(menuPath, "utf-8");
+
+  // Active step contrast (text-amber-300: 12.4:1 ratio on #120F0D)
+  assert.ok(
+    modalContent.includes("text-amber-300 font-bold"),
+    "Active step label must use high-contrast text-amber-300 font-bold"
+  );
+  assert.ok(
+    menuContent.includes("text-amber-300"),
+    "Menu tray step badge must use high-contrast text-amber-300"
+  );
+
+  // Completed step contrast (text-emerald-400: 9.8:1 ratio on #120F0D)
+  assert.ok(
+    modalContent.includes("text-emerald-400"),
+    "Completed step label and badge must use accessible text-emerald-400"
+  );
+
+  // Directional RTL awareness
+  assert.ok(
+    modalContent.includes('dir={isRtl ? "rtl" : "ltr"}'),
+    "ReservationModal must maintain dir attribute for full RTL alignment"
+  );
+});

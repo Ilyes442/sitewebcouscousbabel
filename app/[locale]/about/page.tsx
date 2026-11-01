@@ -55,7 +55,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 <div className="relative h-64 overflow-hidden rounded-2xl">
                   <Image
                     src="/sitewebcouscousbabel/images/gallery/ambiance-service.jpg"
-                    alt="Couscous Babel ambiance"
+                    alt="Hospitalité & Tradition du Thé - Restaurant Couscous Babel Montauban"
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 40vw"

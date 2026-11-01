@@ -16,7 +16,8 @@ import {
   CalendarPlus,
   ShieldCheck,
   PartyPopper,
-  AlertCircle
+  AlertCircle,
+  Check
 } from "lucide-react";
 import type {
   ReservationModalProps,
@@ -25,6 +26,8 @@ import type {
   DiningZone
 } from "@/types/island-contracts";
 import { RESERVATION_RULES } from "@/types/island-contracts";
+import type { TunnelStepId } from "@/lib/contracts/tunnel";
+import { computeTunnelStepStates } from "@/lib/contracts/tunnel";
 import {
   ALLOWED_TIME_SLOTS,
   validateReservationForm,
@@ -68,7 +71,13 @@ const labels = {
     close: "Fermer",
     guarantee: "Réservation instantanée sans prépaiement · Confirmation immédiate",
     personSingular: "personne",
-    personPlural: "personnes"
+    personPlural: "personnes",
+    stepperAriaLabel: "Progression de la réservation",
+    stepCompletedSr: "terminée :",
+    stepCurrentSr: "en cours :",
+    stepUpcomingSr: "à venir :",
+    step1MenuExplored: "Carte explorée",
+    step3Celebration: "Table confirmée !"
   },
   en: {
     title: "Book a Table",
@@ -105,7 +114,13 @@ const labels = {
     close: "Close",
     guarantee: "Instant booking without prepayment · Direct confirmation",
     personSingular: "guest",
-    personPlural: "guests"
+    personPlural: "guests",
+    stepperAriaLabel: "Reservation progress",
+    stepCompletedSr: "completed:",
+    stepCurrentSr: "in progress:",
+    stepUpcomingSr: "upcoming:",
+    step1MenuExplored: "Menu explored",
+    step3Celebration: "Table confirmed!"
   },
   ar: {
     title: "حجز طاولة",
@@ -142,9 +157,147 @@ const labels = {
     close: "إغلاق",
     guarantee: "حجز فوري بدون دفع مسبق · تأكيد فوري",
     personSingular: "شخص",
-    personPlural: "أشخاص"
+    personPlural: "أشخاص",
+    stepperAriaLabel: "مراحل الحجز",
+    stepCompletedSr: "اكتملت:",
+    stepCurrentSr: "قيد التنفيذ:",
+    stepUpcomingSr: "قادمة:",
+    step1MenuExplored: "تم تصفح القائمة",
+    step3Celebration: "تم تأكيد الطاولة!"
   }
 } as const;
+
+interface TunnelStepperProps {
+  currentStep: TunnelStepId;
+  locale: "fr" | "en" | "ar";
+  preselectedDish?: string;
+  stepperAriaLabel: string;
+  stepCompletedSr: string;
+  stepCurrentSr: string;
+  stepUpcomingSr: string;
+  step1MenuExplored: string;
+  step3Celebration: string;
+}
+
+function TunnelStepper({
+  currentStep,
+  locale,
+  preselectedDish,
+  stepperAriaLabel,
+  stepCompletedSr,
+  stepCurrentSr,
+  stepUpcomingSr,
+  step1MenuExplored,
+  step3Celebration
+}: TunnelStepperProps) {
+  const steps = computeTunnelStepStates(currentStep, locale);
+  const dishCount = preselectedDish
+    ? preselectedDish
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean).length
+    : 0;
+
+  return (
+    <nav
+      aria-label={stepperAriaLabel}
+      className="reservation-stepper mb-6 rounded-2xl border border-gold/30 bg-[#16120F]/90 p-3 sm:p-4 shadow-inner"
+    >
+      <ol className="flex items-center justify-between gap-1 sm:gap-2" role="list">
+        {steps.map((step, idx) => {
+          const isCurrent = step.isCurrent;
+          const isCompleted = step.isCompleted;
+
+          const srStatus = isCompleted
+            ? stepCompletedSr
+            : isCurrent
+            ? stepCurrentSr
+            : stepUpcomingSr;
+
+          const step1CountLabel =
+            locale === "fr"
+              ? `${dishCount} plat${dishCount > 1 ? "s" : ""} sélectionné${dishCount > 1 ? "s" : ""}`
+              : locale === "en"
+              ? `${dishCount} dish${dishCount > 1 ? "es" : ""} selected`
+              : `${dishCount} أطباق مختارة`;
+
+          return (
+            <React.Fragment key={step.id}>
+              <li
+                className="step-item flex flex-1 items-center gap-1.5 sm:gap-2 min-w-0"
+                aria-current={isCurrent ? "step" : undefined}
+              >
+                <span className="sr-only">
+                  {`Étape ${step.number} ${srStatus} ${step.label}`}
+                </span>
+
+                {/* Step Badge */}
+                <span
+                  aria-hidden="true"
+                  className={`step-badge flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-300 ${
+                    isCompleted
+                      ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
+                      : isCurrent
+                      ? "bg-gold text-ink font-bold shadow-md ring-2 ring-gold/40 animate-pulse"
+                      : "border border-sand/20 bg-black/40 text-sand/40"
+                  }`}
+                >
+                  {isCompleted ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    step.number
+                  )}
+                </span>
+
+                {/* Step Labels */}
+                <div className="flex flex-col min-w-0">
+                  <span
+                    className={`step-label truncate text-[11px] sm:text-xs font-semibold ${
+                      isCurrent
+                        ? "text-amber-300 font-bold"
+                        : isCompleted
+                        ? "text-emerald-400"
+                        : "text-sand/60"
+                    }`}
+                  >
+                    <span className="sm:hidden">{step.shortLabel}</span>
+                    <span className="hidden sm:inline">
+                      {step.id === 1 && dishCount > 0
+                        ? `${step.label} (${dishCount})`
+                        : step.id === 3 && currentStep === 3
+                        ? step3Celebration
+                        : step.label}
+                    </span>
+                  </span>
+                  <span className="hidden md:inline truncate text-[10px] text-sand/70">
+                    {step.id === 1
+                      ? dishCount > 0
+                        ? step1CountLabel
+                        : step1MenuExplored
+                      : step.description}
+                  </span>
+                </div>
+              </li>
+
+              {idx < steps.length - 1 && (
+                <li
+                  aria-hidden="true"
+                  className={`step-separator h-0.5 w-3 sm:w-6 shrink-0 transition-colors duration-300 ${
+                    step.isCompleted
+                      ? "bg-emerald-500/50"
+                      : isCurrent
+                      ? "bg-gold/40"
+                      : "bg-sand/20"
+                  }`}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
 
 export function ReservationModal({
   isOpen,
@@ -460,6 +613,19 @@ export function ReservationModal({
                     {t.subtitle}
                   </p>
                 </div>
+
+                {/* Tunnel Stepper Navigation */}
+                <TunnelStepper
+                  currentStep={2}
+                  locale={locale}
+                  preselectedDish={preselectedDish}
+                  stepperAriaLabel={t.stepperAriaLabel}
+                  stepCompletedSr={t.stepCompletedSr}
+                  stepCurrentSr={t.stepCurrentSr}
+                  stepUpcomingSr={t.stepUpcomingSr}
+                  step1MenuExplored={t.step1MenuExplored}
+                  step3Celebration={t.step3Celebration}
+                />
 
                 {/* Preselected Dish Notification Badge */}
                 {preselectedDish ? (
@@ -778,6 +944,19 @@ export function ReservationModal({
             ) : (
               /* Success Confirmation Screen */
               <div className="py-6 text-center space-y-5" aria-live="polite">
+                {/* Tunnel Stepper Navigation */}
+                <TunnelStepper
+                  currentStep={3}
+                  locale={locale}
+                  preselectedDish={preselectedDish}
+                  stepperAriaLabel={t.stepperAriaLabel}
+                  stepCompletedSr={t.stepCompletedSr}
+                  stepCurrentSr={t.stepCurrentSr}
+                  stepUpcomingSr={t.stepUpcomingSr}
+                  step1MenuExplored={t.step1MenuExplored}
+                  step3Celebration={t.step3Celebration}
+                />
+
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>

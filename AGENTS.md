@@ -30,7 +30,7 @@ Assign tasks by role name (e.g. `assignee='developer'`). The system routes to th
 
 - Triage: 0 | Todo: 0 | Ready (queued): 0 | Running: 0 | Blocked: 0 | In review: 0 | Done: 0
 
-**Last heartbeat:** 2026-11-01T15:39:48.914786+00:00
+**Last heartbeat:** 2026-11-01T16:01:28.979759+00:00
 
 ## Workflow
 

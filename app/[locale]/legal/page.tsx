@@ -113,7 +113,7 @@ export default async function LegalPage({ params }: LegalPageProps) {
                   <li key={sec.id}>
                     <a
                       href={`#${sec.id}`}
-                      className="block rounded-lg px-3 py-2 text-ink/80 transition-all hover:bg-gold/10 hover:text-[#7A4B1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                      className="block rounded-lg px-3 py-2 text-ink/80 transition-all hover:bg-gold/10 hover:text-[#7A4B1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
                     >
                       {sec.title}
                     </a>
@@ -129,14 +129,14 @@ export default async function LegalPage({ params }: LegalPageProps) {
                 <div className="mt-3 space-y-2 text-xs text-ink/80">
                   <a
                     href={businessInfo.callHref}
-                    className="flex items-center gap-2 transition-colors hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                    className="flex items-center gap-2 transition-colors hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 rounded"
                   >
                     <Phone className="h-3.5 w-3.5 text-amber-600" />
                     <span>{businessInfo.phone}</span>
                   </a>
                   <a
                     href={businessInfo.emailHref}
-                    className="flex items-center gap-2 transition-colors hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                    className="flex items-center gap-2 transition-colors hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 rounded"
                   >
                     <Mail className="h-3.5 w-3.5 text-amber-600" />
                     <span className="truncate">{businessInfo.email}</span>
@@ -184,14 +184,14 @@ export default async function LegalPage({ params }: LegalPageProps) {
                           <p className="text-ink/80">
                             <a
                               href={businessInfo.callHref}
-                              className="underline hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                              className="underline hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 rounded"
                             >
                               {businessInfo.phone}
                             </a>
                             {" • "}
                             <a
                               href={businessInfo.emailHref}
-                              className="underline hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                              className="underline hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 rounded"
                             >
                               {businessInfo.email}
                             </a>
@@ -215,7 +215,7 @@ export default async function LegalPage({ params }: LegalPageProps) {
                             href="https://www.cnil.fr"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7A4B1A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#623a13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7A4B1A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#623a13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2"
                           >
                             <span>Portail CNIL.fr</span>
                             <ExternalLink className="h-3.5 w-3.5" />

@@ -13,6 +13,8 @@ export interface LegalArticle {
   content: string[];
 }
 
+export type LegalSection = LegalArticle;
+
 export interface LegalPageContent {
   heroTitle: string;
   heroSubtitle: string;
@@ -22,6 +24,8 @@ export interface LegalPageContent {
   backHome: string;
   cnilNotice: string;
 }
+
+export type LegalPageDictionary = LegalPageContent;
 
 export interface Dictionary {
   localeName: string;

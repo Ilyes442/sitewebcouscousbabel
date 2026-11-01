@@ -20,10 +20,13 @@ import {
   Plus,
   ShoppingBag,
   CalendarCheck,
-  Check
+  Check,
+  ChevronRight,
+  ChevronLeft
 } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { ReservationModal } from "@/components/reservation/ReservationModal";
+import { computeTunnelStepStates } from "@/lib/contracts/tunnel";
 import {
   normalizeText,
   filterMenuItems,
@@ -64,6 +67,8 @@ const UI_TEXT = {
     inTray: "Sélectionné",
     trayTitle: "Mon plateau d'envies",
     trayCount: (count: number) => `${count} plat${count > 1 ? "s" : ""}`,
+    trayStepBadge: (stepName: string) => `Étape 1 sur 3 · ${stepName}`,
+    trayNextStepHint: "Étape 2 : Choix de la table",
     reserveTableWithTray: "Réserver une table pour déguster",
     clearTray: "Vider",
     approxTotal: "Total estimé :"
@@ -86,6 +91,8 @@ const UI_TEXT = {
     inTray: "Selected",
     trayTitle: "My Wishlist Tray",
     trayCount: (count: number) => `${count} dish${count > 1 ? "es" : ""}`,
+    trayStepBadge: (stepName: string) => `Step 1 of 3 · ${stepName}`,
+    trayNextStepHint: "Step 2: Table & Time",
     reserveTableWithTray: "Book a table for these dishes",
     clearTray: "Clear",
     approxTotal: "Estimated total:"
@@ -108,6 +115,8 @@ const UI_TEXT = {
     inTray: "تم الاختيار",
     trayTitle: "قائمة أطباقي المفضلة",
     trayCount: (count: number) => `${count} أطباق`,
+    trayStepBadge: (stepName: string) => `الخطوة 1 من 3 · ${stepName}`,
+    trayNextStepHint: "الخطوة 2: اختيار الطاولة والموعد",
     reserveTableWithTray: "حجز طاولة لتذوق هذه الأطباق",
     clearTray: "تفريغ",
     approxTotal: "المجموع التقديري:"
@@ -126,6 +135,7 @@ export function MenuInteractiveView({
 }: MenuInteractiveViewProps) {
   const t = UI_TEXT[locale] || UI_TEXT.fr;
   const isRtl = locale === "ar";
+  const tunnelStepStates = useMemo(() => computeTunnelStepStates(1, locale), [locale]);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -478,7 +488,7 @@ export function MenuInteractiveView({
             className="sticky top-20 z-30 rounded-2xl border border-gold/50 bg-[#16120F]/95 p-4 shadow-2xl backdrop-blur-lg flex flex-wrap items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-ink font-bold shadow-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-ink font-bold shadow-md">
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -489,6 +499,36 @@ export function MenuInteractiveView({
                     {t.approxTotal} {trayTotal} €
                   </span>
                 </p>
+              </div>
+            </div>
+
+            {/* Stepper Indicator : Compact Badge + Connected Micro-dots */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-xs font-bold text-amber-300">
+                <span className="inline-block h-2 w-2 rounded-full bg-gold animate-pulse" aria-hidden="true" />
+                <span>{t.trayStepBadge(tunnelStepStates[0].label)}</span>
+              </div>
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span
+                  title={tunnelStepStates[0].label}
+                  className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-ink shadow-sm"
+                >
+                  1
+                </span>
+                <span className="h-0.5 w-4 sm:w-6 bg-gold/40" />
+                <span
+                  title={tunnelStepStates[1].label}
+                  className="flex h-5 w-5 items-center justify-center rounded-full border border-gold/30 bg-black/40 text-[10px] text-sand/60"
+                >
+                  2
+                </span>
+                <span className="h-0.5 w-4 sm:w-6 bg-sand/20" />
+                <span
+                  title={tunnelStepStates[2].label}
+                  className="flex h-5 w-5 items-center justify-center rounded-full border border-sand/20 bg-black/40 text-[10px] text-sand/40"
+                >
+                  3
+                </span>
               </div>
             </div>
 
@@ -503,10 +543,20 @@ export function MenuInteractiveView({
               <button
                 type="button"
                 onClick={() => handleOpenReservation()}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-[1.02] transition-transform"
+                className="group flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink shadow-md hover:scale-[1.02] transition-transform"
               >
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                <span>{t.reserveTableWithTray}</span>
+                <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <div className="flex flex-col text-start">
+                  <span>{t.reserveTableWithTray}</span>
+                  <span className="text-[10px] font-medium lowercase tracking-normal text-ink/80">
+                    {`→ ${t.trayNextStepHint}`}
+                  </span>
+                </div>
+                {isRtl ? (
+                  <ChevronLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+                ) : (
+                  <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                )}
               </button>
             </div>
           </motion.div>

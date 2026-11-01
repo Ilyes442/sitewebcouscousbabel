@@ -45,7 +45,7 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
             type="button"
             onClick={() => setActiveFilter(filter)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-semibold uppercase tracking-[0.14em] transition-all",
+              "rounded-full border px-4 py-2 text-sm font-semibold uppercase tracking-[0.14em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2",
               activeFilter === filter
                 ? "border-amber-400 bg-ink text-amber-300 font-bold shadow-sm"
                 : "border-gold/35 bg-white/70 text-ink hover:border-gold/70 hover:bg-gold/10"
@@ -68,12 +68,12 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
               exit={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.4, delay: index * 0.03 }}
               onClick={() => setActiveItem(item)}
-              className="group section-shell overflow-hidden text-left"
+              className="group section-shell overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 rounded-2xl"
             >
               <div className="relative h-56 overflow-hidden">
                 <Image
                   src={item.image}
-                  alt={item.title[locale]}
+                  alt={`${item.title[locale]} - ${item.description[locale]} - Restaurant Couscous Babel`}
                   fill
                   sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -109,7 +109,7 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
               <div className="relative h-[70vh] min-h-[320px] w-full">
                 <Image
                   src={activeItem.image}
-                  alt={activeItem.title[locale]}
+                  alt={`${activeItem.title[locale]} - ${activeItem.description[locale]} - Restaurant Couscous Babel`}
                   fill
                   sizes="100vw"
                   className="object-cover"
@@ -118,7 +118,7 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
-                  className="absolute right-4 top-4 rounded-full border border-gold/60 bg-ink/80 px-3 py-1 text-sm font-semibold text-sand transition-colors hover:bg-gold hover:text-ink"
+                  className="absolute right-4 top-4 rounded-full border border-gold/60 bg-ink/80 px-3 py-1 text-sm font-semibold text-sand transition-colors hover:bg-gold hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
                   {closeLabel}
                 </button>
