@@ -208,7 +208,7 @@ export const ar: Dictionary = {
         id: "hebergeur",
         title: "2. استضافة الموقع",
         content: [
-          "تتم استضافة موقع couscous-babel.fr عبر شركة Vercel Inc. الكائن مقرها في: 440 N Barranca Ave #4133, Covina, CA 91723, USA (https://vercel.com).",
+          "تتم استضافة هذا الموقع عبر شركة Netlify, Inc. الكائن مقرها في: 512 2nd Street, Suite 200, San Francisco, CA 94107, USA (https://www.netlify.com).",
           "تستفيد البنية التحتية للاستضافة من مراقبة مستمرة وبروتوكولات نقل مشفرة وآمنة وفق شهادة SSL/TLS (HTTPS)."
         ]
       },

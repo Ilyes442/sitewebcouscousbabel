@@ -11,7 +11,7 @@ export default function NotFound() {
         </p>
         <div className="pt-4">
           <Link
-            href="/sitewebcouscousbabel/fr"
+            href="/fr"
             className="inline-flex rounded-full bg-gold px-6 py-3 text-xs font-bold uppercase tracking-wider text-ink shadow transition-colors hover:bg-saffron"
           >
             Retour à l&apos;accueil

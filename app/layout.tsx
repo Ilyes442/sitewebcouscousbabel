@@ -7,8 +7,10 @@ export const viewport: Viewport = {
   themeColor: "#0D0A08"
 };
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://couscous-babel.fr").replace(/\/+$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://couscous-babel.fr"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
     template: "%s | Couscous Babel"
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
   applicationName: "Couscous Babel",
   category: "restaurant",
-  authors: [{ name: "Couscous Babel", url: "https://couscous-babel.fr" }],
+  authors: [{ name: "Couscous Babel", url: siteUrl }],
   icons: {
     icon: "/sitewebcouscousbabel/icon.svg",
     apple: "/sitewebcouscousbabel/icon.svg"
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
       "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
     images: [
       {
-        url: "/images/gallery/couscous-royal.jpg",
+        url: "/sitewebcouscousbabel/images/gallery/couscous-royal.jpg",
         width: 1280,
         height: 884,
         alt: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
     title: "Couscous Babel — Cuisine Orientale Artisanale à Montauban",
     description:
       "Restaurant oriental artisanal à Montauban (671 Av. Jean Moulin). Couscous généreux à emporter, tajines mijotés, pastillas et pâtisseries orientales maison.",
-    images: ["/images/gallery/couscous-royal.jpg"],
+    images: ["/sitewebcouscousbabel/images/gallery/couscous-royal.jpg"],
     creator: "@CouscousBabel"
   },
   robots: {

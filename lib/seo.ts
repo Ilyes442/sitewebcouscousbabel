@@ -46,9 +46,11 @@ export interface PageOgImageSpec {
   alt: Record<Locale, string>;
 }
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://couscous-babel.fr").replace(/\/+$/, "");
+
 export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
   home: {
-    url: "/images/gallery/couscous-royal.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/couscous-royal.jpg",
     width: 1280,
     height: 884,
     type: "image/jpeg",
@@ -59,7 +61,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   menu: {
-    url: "/images/gallery/couscous-royal.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/couscous-royal.jpg",
     width: 1280,
     height: 884,
     type: "image/jpeg",
@@ -70,7 +72,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   gallery: {
-    url: "/images/gallery/ambiance-service.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/ambiance-service.jpg",
     width: 1280,
     height: 960,
     type: "image/jpeg",
@@ -81,7 +83,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   reviews: {
-    url: "/images/gallery/ambiance-comptoir.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/ambiance-comptoir.jpg",
     width: 1280,
     height: 960,
     type: "image/jpeg",
@@ -92,7 +94,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   contact: {
-    url: "/images/gallery/ambiance-service.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/ambiance-service.jpg",
     width: 1280,
     height: 960,
     type: "image/jpeg",
@@ -103,7 +105,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   about: {
-    url: "/images/gallery/ambiance-comptoir.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/ambiance-comptoir.jpg",
     width: 1280,
     height: 960,
     type: "image/jpeg",
@@ -114,7 +116,7 @@ export const pageOgImages: Record<PageKey, PageOgImageSpec> = {
     }
   },
   legal: {
-    url: "/images/gallery/ambiance-service.jpg",
+    url: "/sitewebcouscousbabel/images/gallery/ambiance-service.jpg",
     width: 1280,
     height: 960,
     type: "image/jpeg",
@@ -161,7 +163,7 @@ export const buildPageMetadata = (
       images: [
         {
           url: ogImage.url,
-          secureUrl: ogImage.url,
+          secureUrl: `${siteUrl}${ogImage.url}`,
           width: ogImage.width,
           height: ogImage.height,
           alt: ogImage.alt[locale],

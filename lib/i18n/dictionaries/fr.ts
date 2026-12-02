@@ -209,7 +209,7 @@ export const fr: Dictionary = {
         id: "hebergeur",
         title: "2. Hébergement du site",
         content: [
-          "Le site couscous-babel.fr est hébergé par la société Vercel Inc., située au 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (https://vercel.com).",
+          "Le site est hébergé par la société Netlify, Inc., située au 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis (https://www.netlify.com).",
           "L'infrastructure d'hébergement bénéficie d'une surveillance continue et de protocoles de transmission sécurisés chiffrés sous certificat SSL/TLS (HTTPS)."
         ]
       },

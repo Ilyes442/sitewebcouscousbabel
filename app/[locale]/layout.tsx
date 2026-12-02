@@ -31,6 +31,7 @@ export default async function LocaleLayout({
 
   return (
     <div
+      lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
       className={`relative min-h-screen ${isRtl ? "font-arabic" : ""}`}
     >

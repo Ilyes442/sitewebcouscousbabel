@@ -27,8 +27,8 @@ import { menuCategories } from "@/data/menu";
 import { getAverageRating, testimonials } from "@/data/reviews";
 import { getDictionary } from "@/lib/i18n";
 
-export const defaultBaseUrl = "https://couscous-babel.fr";
-export const defaultBasePath = "";
+export const defaultBaseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://couscous-babel.fr").replace(/\/+$/, "");
+export const defaultBasePath = "/sitewebcouscousbabel";
 
 export function getDefaultGeneratorContext(locale: Locale): JsonLdGeneratorContext {
   return {

@@ -12,6 +12,20 @@
 
 [[redirects]]
   from = "/"
+  to = "/sitewebcouscousbabel/en"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
+[[redirects]]
+  from = "/"
+  to = "/sitewebcouscousbabel/ar"
+  status = 302
+  force = true
+  conditions = {Language = ["ar"]}
+
+[[redirects]]
+  from = "/"
   to = "/sitewebcouscousbabel/fr"
   status = 302
   force = true
@@ -44,6 +58,41 @@
 [[redirects]]
   from = "/ar/*"
   to = "/sitewebcouscousbabel/ar/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/menu"
+  to = "/sitewebcouscousbabel/fr/menu"
+  status = 302
+
+[[redirects]]
+  from = "/gallery"
+  to = "/sitewebcouscousbabel/fr/gallery"
+  status = 302
+
+[[redirects]]
+  from = "/reviews"
+  to = "/sitewebcouscousbabel/fr/reviews"
+  status = 302
+
+[[redirects]]
+  from = "/contact"
+  to = "/sitewebcouscousbabel/fr/contact"
+  status = 302
+
+[[redirects]]
+  from = "/about"
+  to = "/sitewebcouscousbabel/fr/about"
+  status = 302
+
+[[redirects]]
+  from = "/legal"
+  to = "/sitewebcouscousbabel/fr/legal"
+  status = 302
+
+[[redirects]]
+  from = "/images/*"
+  to = "/sitewebcouscousbabel/images/:splat"
   status = 302
 
 [[redirects]]

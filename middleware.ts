@@ -14,7 +14,7 @@ const buildSecurityHeaders = (request: NextRequest) => {
     "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https:",
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
     `connect-src 'self' https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org${isDevelopment ? " ws: wss:" : ""}`,
     "object-src 'none'"

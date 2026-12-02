@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import type { GalleryCategory, GalleryItem } from "@/data/gallery";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,21 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>("all");
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
   const closeLabel = locale === "fr" ? "Fermer" : locale === "ar" ? "إغلاق" : "Close";
+
+  useEffect(() => {
+    if (!activeItem) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveItem(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeItem]);
 
   const visibleItems = useMemo(() => {
     if (activeFilter === "all") {
@@ -92,6 +107,9 @@ export function GalleryGrid({ locale, items, labels }: GalleryGridProps) {
       <AnimatePresence>
         {activeItem ? (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title[locale]}
             className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

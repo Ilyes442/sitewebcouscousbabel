@@ -209,7 +209,7 @@ export const en: Dictionary = {
         id: "hebergeur",
         title: "2. Website Hosting",
         content: [
-          "The website couscous-babel.fr is hosted by Vercel Inc., located at 440 N Barranca Ave #4133, Covina, CA 91723, USA (https://vercel.com).",
+          "This website is hosted by Netlify, Inc., located at 512 2nd Street, Suite 200, San Francisco, CA 94107, USA (https://www.netlify.com).",
           "The hosting infrastructure benefits from continuous monitoring and encrypted SSL/TLS transmission protocols (HTTPS)."
         ]
       },
