@@ -114,7 +114,23 @@ export const fr: Dictionary = {
       "Le goût authentique et équilibré",
       "La ponctualité des commandes à emporter",
       "L'accueil familial et professionnel"
-    ]
+    ],
+    filters: {
+      filterSectionLabel: "Filtrer les avis clients",
+      ratingLabel: "Note",
+      platformLabel: "Plateforme",
+      allRatings: "Tous les avis",
+      fiveStarsOnly: "5 étoiles uniquement",
+      fourStarsAndAbove: "4 étoiles et plus",
+      allPlatforms: "Toutes plateformes",
+      googleVerified: "Avis Google vérifiés",
+      tripadvisorDirect: "Avis TripAdvisor",
+      resultsAnnouncementSingular: "Affichage de 1 avis vérifié",
+      resultsAnnouncementPlural: "Affichage de {count} avis vérifiés",
+      noResultsTitle: "Aucun avis ne correspond à vos critères de filtrage",
+      noResultsDesc: "Essayez de sélectionner une autre note ou plateforme.",
+      resetFilters: "Réinitialiser les filtres"
+    }
   },
   contactPage: {
     heroTitle: "Contact & commande",

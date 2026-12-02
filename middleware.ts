@@ -11,11 +11,12 @@ const buildSecurityHeaders = (request: NextRequest) => {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
+    "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https:",
     "style-src 'self' 'unsafe-inline'",
     `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
-    `connect-src 'self'${isDevelopment ? " ws: wss:" : ""}`,
+    `connect-src 'self' https://*.tile.openstreetmap.org https://nominatim.openstreetmap.org${isDevelopment ? " ws: wss:" : ""}`,
     "object-src 'none'"
   ];
 

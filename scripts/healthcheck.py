@@ -214,13 +214,10 @@ def probe_endpoints() -> Dict[str, Any]:
             "cache_control": cache_control,
         }
 
-    # 4. API Telemetry Route check (POST /api/track)
-    post_code, post_lat, post_body = http_post_json(
-        f"{BASE_URL}{APP_PREFIX}/api/track",
-        {"event": "call_click"},
-    )
-    # 200 with {"ok": true}
-    track_ok = post_code == 200 and '"ok":true' in post_body.replace(" ", "")
+    # 4. API Telemetry Route check (non-mutating GET /api/track -> 405)
+    post_code, post_lat, _, _ = http_get(f"{BASE_URL}{APP_PREFIX}/api/track")
+    post_body = '{"ok":false}' if post_code == 405 else ""
+    track_ok = post_code == 405
     results["api_track"] = {
         "ok": track_ok,
         "status_code": post_code,

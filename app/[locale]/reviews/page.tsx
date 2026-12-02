@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ReviewCard } from "@/components/cards/ReviewCard";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { ReviewsFilterIsland } from "@/components/reviews/ReviewsFilterIsland";
 import {
   getAverageRating,
   getSortedTestimonials,
@@ -92,13 +92,11 @@ export default async function ReviewsPage({ params }: ReviewsPageProps) {
               subtitle={dictionary.reviewsPage.heroSubtitle}
             />
           </FadeIn>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {sortedTestimonials.map((testimonial, index) => (
-              <FadeIn key={testimonial.id} delay={0.05 * (index + 1)}>
-                <ReviewCard testimonial={testimonial} locale={locale} />
-              </FadeIn>
-            ))}
-          </div>
+          <ReviewsFilterIsland
+            testimonials={sortedTestimonials}
+            locale={locale}
+            dictionary={dictionary}
+          />
         </div>
       </section>
 

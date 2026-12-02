@@ -113,7 +113,23 @@ export const ar: Dictionary = {
       "النكهة الأصيلة والمتوازنة",
       "الالتزام بمواعيد الطلبات",
       "الاستقبال العائلي والاحترافي"
-    ]
+    ],
+    filters: {
+      filterSectionLabel: "تصفية آراء العملاء",
+      ratingLabel: "التقييم",
+      platformLabel: "المنصة",
+      allRatings: "جميع التقييمات",
+      fiveStarsOnly: "5 نجوم فقط",
+      fourStarsAndAbove: "4 نجوم فأكثر",
+      allPlatforms: "جميع المنصات",
+      googleVerified: "آراء جوجل الموثقة",
+      tripadvisorDirect: "آراء تريب أدفايزور",
+      resultsAnnouncementSingular: "عرض تقييم موثق واحد",
+      resultsAnnouncementPlural: "عرض {count} تقييمات موثقة",
+      noResultsTitle: "لا توجد آراء تطابق معايير التصفية الخاصة بك",
+      noResultsDesc: "جرب اختيار تقييم أو منصة أخرى.",
+      resetFilters: "إعادة ضبط الفلاتر"
+    }
   },
   contactPage: {
     heroTitle: "اتصال وطلب",

@@ -169,6 +169,58 @@ export const testimonials: Testimonial[] = [
       ar: "طلبنا كسكس ملكي مع مرقاز لعدد 35 شخصا: الجودة، الكمية، السعر مقابل القيمة، والاستقبال كلها كانت ممتازة."
     },
     url: googleUrl
+  },
+  {
+    id: "g-rachid-b-2025",
+    author: "Rachid B",
+    source: "Google",
+    rating: 4,
+    date: "2025-08-10",
+    text: {
+      fr: "Semoule tres fine, legumes fondants et viande de qualite. Une belle adresse traditionnelle a Montauban.",
+      en: "Very fine semolina, tender vegetables, and quality meat. A great traditional address in Montauban.",
+      ar: "سميد رقيق جدا، خضار طرية ولحم ذو جودة عالية. عنوان تقليدي رائع في مونتوبان."
+    },
+    url: googleUrl
+  },
+  {
+    id: "ta-sophie-m-2024",
+    author: "Sophie M",
+    source: "Tripadvisor",
+    rating: 4,
+    date: "2024-09-14",
+    text: {
+      fr: "Tres bon couscous a emporter, copieux et bien assaisonne. Un accueil chaleureux. Pensez a commander tot le week-end !",
+      en: "Very good takeaway couscous, generous and well seasoned. Warm welcome. Make sure to order early on weekends!",
+      ar: "كسكس سفري ممتاز، سخي ومتبل جيدا. استقبال حار. يفضل الطلب مبكرا في عطلة نهاية الاسبوع!"
+    },
+    url: tripadvisorUrl
+  },
+  {
+    id: "g-julien-v-2024",
+    author: "Julien V",
+    source: "Google",
+    rating: 4,
+    date: "2024-06-18",
+    text: {
+      fr: "Portions tres genereuses et bouillon parfume a souhait. Excellent rapport qualite-prix pour un dejeuner en famille.",
+      en: "Very generous portions and beautifully fragrant broth. Great value for money for a family lunch.",
+      ar: "حصص سخية جدا ومرق معطر ولذيذ. قيمة ممتازة مقابل السعر لغداء عائلي."
+    },
+    url: googleUrl
+  },
+  {
+    id: "g-claire-t-2024",
+    author: "Claire T",
+    source: "Google",
+    rating: 5,
+    date: "2024-03-22",
+    text: {
+      fr: "Un des meilleurs couscous de la region. Le patron est adorable et les plats sont toujours servis bien chauds.",
+      en: "One of the best couscous in the region. The owner is lovely and dishes are always served piping hot.",
+      ar: "من أفضل أطباق الكسكس في المنطقة. صاحب المحل لطيف جدا والأطباق تقدم ساخنة دائما."
+    },
+    url: googleUrl
   }
 ];
 

@@ -5,11 +5,13 @@ import { trackConversion } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "dark";
+type Size = "default" | "compact";
 
 interface CTAButtonProps {
   href: string;
   label: string;
   variant?: Variant;
+  size?: Size;
   className?: string;
   external?: boolean;
   trackingEvent?: string;
@@ -24,10 +26,16 @@ const variantStyles: Record<Variant, string> = {
   dark: "bg-ink text-sand border border-gold/40 hover:bg-abyss focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
 };
 
+const sizeStyles: Record<Size, string> = {
+  default: "px-6 py-3 text-sm tracking-[0.18em]",
+  compact: "px-3 py-1.5 xl:px-3.5 xl:py-2 2xl:px-4 text-[11px] xl:text-xs tracking-[0.08em] xl:tracking-[0.12em] whitespace-nowrap"
+};
+
 export function CTAButton({
   href,
   label,
   variant = "primary",
+  size = "default",
   className,
   external,
   trackingEvent,
@@ -71,7 +79,8 @@ export function CTAButton({
         })
       }
       className={cn(
-        "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2",
+        "inline-flex items-center justify-center rounded-full font-semibold uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2",
+        sizeStyles[size],
         variantStyles[variant],
         className
       )}

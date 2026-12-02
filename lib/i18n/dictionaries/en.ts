@@ -114,7 +114,23 @@ export const en: Dictionary = {
       "Authentic and balanced flavors",
       "Reliable takeaway timing",
       "Family-style and professional welcome"
-    ]
+    ],
+    filters: {
+      filterSectionLabel: "Filter customer reviews",
+      ratingLabel: "Rating",
+      platformLabel: "Platform",
+      allRatings: "All reviews",
+      fiveStarsOnly: "5 stars only",
+      fourStarsAndAbove: "4 stars and above",
+      allPlatforms: "All platforms",
+      googleVerified: "Google verified reviews",
+      tripadvisorDirect: "TripAdvisor reviews",
+      resultsAnnouncementSingular: "Showing 1 verified review",
+      resultsAnnouncementPlural: "Showing {count} verified reviews",
+      noResultsTitle: "No reviews match your filter criteria",
+      noResultsDesc: "Try selecting a different rating or platform.",
+      resetFilters: "Reset filters"
+    }
   },
   contactPage: {
     heroTitle: "Contact & order",

@@ -99,6 +99,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           <LocationBlock
             title={dictionary.contactPage.mapTitle}
             buttonLabel={dictionary.buttons.getDirections}
+            locale={locale}
           />
         </FadeIn>
       </section>

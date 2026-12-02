@@ -115,14 +115,14 @@ check_endpoint "/sitemap.xml" "200" "SEO sitemap.xml"
 # 4. Telemetry API Endpoint Check
 log_info "4. Checking Telemetry API (/api/track)..."
 API_URL="${BASE_URL}/api/track"
-API_RESP=$(curl -s -w "\n%{http_code}" -X POST -H "Content-Type: application/json" -d '{"event":"menu_click"}' "$API_URL" || echo -e "\n000")
+API_RESP=$(curl -s -w "\n%{http_code}" -X GET "$API_URL" || echo -e "\n000")
 API_STATUS=$(echo "$API_RESP" | tail -n1)
 API_BODY=$(echo "$API_RESP" | head -n -1)
 
-if [ "$API_STATUS" = "200" ] && echo "$API_BODY" | grep -q '"ok":true'; then
-  log_pass "Telemetry API POST /api/track -> HTTP 200 with ok:true"
+if [ "$API_STATUS" = "405" ] && echo "$API_BODY" | grep -q '"ok":false'; then
+  log_pass "Telemetry API GET /api/track -> HTTP 405 (route alive, no fake event)"
 else
-  log_fail "Telemetry API POST /api/track -> HTTP $API_STATUS, response: $API_BODY"
+  log_fail "Telemetry API GET /api/track -> Expected HTTP 405, got HTTP $API_STATUS, response: $API_BODY"
 fi
 
 # 5. Direct Node/Next.js Service Health

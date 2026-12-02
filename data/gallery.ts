@@ -82,9 +82,9 @@ export const galleryItems: GalleryItem[] = [
       ar: "مقروط وحلويات شرقية بالعسل"
     },
     description: {
-      fr: "Douceurs orientales préparées artisanalement avec dattes, amandes et fleur d'oranger.",
-      en: "Handcrafted oriental sweets with dates, almonds, and orange blossom.",
-      ar: "حلويات شرقية تقليدية بالتمر واللوز والعسل."
+      fr: "Assortiment artisanal de makrouts dorés au miel, cornes de gazelle aux amandes et délices parfumés à l'eau de fleur d'oranger.",
+      en: "Artisanal assortment of golden honey makrouts, almond gazelle horns, and delicate orange blossom scented sweets.",
+      ar: "تشكيلة حرفية من المقروط المعسل، كعب الغزال باللوز وحلويات شرقية بماء الزهر."
     }
   },
   {
@@ -97,9 +97,9 @@ export const galleryItems: GalleryItem[] = [
       ar: "بسطيلة ذهبية حسب الطلب"
     },
     description: {
-      fr: "Feuilleté croustillant farci à la volaille, aux amandes torréfiées et à la cannelle.",
-      en: "Crispy layered pastry filled with poultry, roasted almonds, and cinnamon.",
-      ar: "رقائق مقرمشة محشوة بالدجاج واللوز المحمص والقرفة."
+      fr: "Pastilla marocaine croustillante dorée au four, effiloché de volaille mijotée, éclats d'amandes grillées et parfum subtil de cannelle.",
+      en: "Crispy oven-baked traditional Moroccan pastilla with shredded seasoned poultry, crunchy roasted almonds, and cinnamon.",
+      ar: "بسطيلة مغربية أصيلة مقرمشة بالفرن محشوة بالدجاج المتبل، اللوز المحمص ولمسة القرفة العطرة."
     }
   },
   {
@@ -112,9 +112,9 @@ export const galleryItems: GalleryItem[] = [
       ar: "كرم الضيافة وتقليد الشاي بالنعناع"
     },
     description: {
-      fr: "Un accueil familial et chaleureux au 671 Avenue Jean Moulin à Montauban.",
-      en: "Warm family welcome at 671 Avenue Jean Moulin in Montauban.",
-      ar: "استقبال عائلي دافئ في مونتوبان."
+      fr: "Service du thé à la menthe fraîche selon la tradition marocaine et accueil chaleureux au 671 Avenue Jean Moulin à Montauban.",
+      en: "Traditional fresh mint tea service and hospitable family welcome at 671 Avenue Jean Moulin in Montauban.",
+      ar: "طقوس تقديم الشاي المغربي بالنعناع الطازج وحفاوة الاستقبال العائلي في مونتوبان."
     }
   },
   {
@@ -127,9 +127,9 @@ export const galleryItems: GalleryItem[] = [
       ar: "أطباق سخية للمشاركة العائلية"
     },
     description: {
-      fr: "Des portions franches à emporter pour vos repas en famille ou entre amis.",
-      en: "Generous takeaway portions for family meals and gatherings.",
-      ar: "حصص سخية جاهزة لمناسباتكم العائلية."
+      fr: "Grandes marmites et portions généreuses de couscous et tajines à emporter pour réceptions et repas de famille à Montauban.",
+      en: "Generous takeaway portions of simmered couscous and tajines crafted for family gatherings and events in Montauban.",
+      ar: "أطباق وأواني سخية من الكسكس والطواجن الجاهزة للطلب والسفري للمناسبات العائلية في مونتوبان."
     }
   }
 ];

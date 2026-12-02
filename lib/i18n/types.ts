@@ -27,6 +27,23 @@ export interface LegalPageContent {
 
 export type LegalPageDictionary = LegalPageContent;
 
+export interface ReviewsFilterDictionary {
+  filterSectionLabel: string;
+  ratingLabel: string;
+  platformLabel: string;
+  allRatings: string;
+  fiveStarsOnly: string;
+  fourStarsAndAbove: string;
+  allPlatforms: string;
+  googleVerified: string;
+  tripadvisorDirect: string;
+  resultsAnnouncementSingular: string;
+  resultsAnnouncementPlural: string;
+  noResultsTitle: string;
+  noResultsDesc: string;
+  resetFilters: string;
+}
+
 export interface Dictionary {
   localeName: string;
   nav: {
@@ -120,6 +137,7 @@ export interface Dictionary {
     averageTag: string;
     whatClientsLoveTitle: string;
     whatClientsLovePoints: string[];
+    filters: ReviewsFilterDictionary;
   };
   contactPage: {
     heroTitle: string;
