@@ -1,111 +1,133 @@
-# Couscous Babel - Site premium multi-pages
+# Couscous Babel
 
-Site commercial multi-pages pour **Couscous Babel** (restaurant oriental a emporter), construit avec:
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Netlify](https://img.shields.io/badge/Hosted_on-Netlify-00C7B7?logo=netlify&logoColor=white)](https://couscous-babel.netlify.app)
 
-- Next.js (App Router)
-- Tailwind CSS
-- Framer Motion
-- TypeScript
+Site vitrine et commande à emporter pour **Couscous Babel**, restaurant oriental artisanal à Montauban (671 Avenue Jean Moulin).
 
-## Fonctionnalites
+**Démo en ligne :** [https://couscous-babel.netlify.app](https://couscous-babel.netlify.app)
 
-- Pages:
-  - Accueil
-  - Carte (`/menu`)
-  - Galerie (`/gallery`)
-  - Avis (`/reviews`)
-  - Contact / commande (`/contact`)
-  - A propos (`/about`)
-- i18n:
-  - detection auto de langue navigateur via `middleware.ts`
-  - langues: **fr / en / ar**
-  - switch manuel dans le header
-  - support RTL pour l'arabe
-- Design:
-  - palette dore/noir + tons sable
-  - motifs orientaux subtils
-  - animations Framer Motion
-  - lightbox galerie
-  - barre d'actions mobile fixe (Appeler / Commander)
-  - section FAQ interactive sur l'accueil
-- Conversion:
-  - tracking des clics CTA (appel, commande, menu, itineraire, avis)
-  - tracking envoi formulaire contact (mode demo)
-  - endpoint `POST /api/track`
-- SEO:
-  - metadata par page
-  - `sitemap.xml`
-  - `robots.txt`
+---
 
-## Lancement local
+## Fonctionnalités
 
-Prerequis: **Node.js 20+**
+- **Pages multi-vues (Next.js App Router)** :
+  - Accueil (`/[locale]`) avec plats phares, suggestions du chef et FAQ accordéon
+  - Carte interactive (`/[locale]/menu`) avec recherche instantanée, filtres par catégorie / végétarien / précommande, synchronisation URL et plateau de sélection
+  - Tunnel de réservation en 3 étapes (modal accessible, validation multilingue et export Google Calendar)
+  - Galerie culinaire (`/[locale]/gallery`) avec lightbox
+  - Avis clients (`/[locale]/reviews`) avec filtrage interactif
+  - Contact & localisation (`/[locale]/contact`) avec carte vectorielle interactive non bloquante et formulaire de commande
+  - À propos (`/[locale]/about`) et Mentions légales / RGPD (`/[locale]/legal`)
+- **Internationalisation (FR / EN / AR)** :
+  - Détection automatique de la langue navigateur via `middleware.ts`
+  - Sélecteur de langue dans l'en-tête avec persistance par cookie sécurisé
+  - Support complet **RTL** pour l'arabe
+- **Design & Accessibilité (WCAG 2.1 AA)** :
+  - Palette or / encre / sable, motifs orientaux subtils et animations Framer Motion
+  - Contrastes renforcés, cibles tactiles mobiles `44px+`, indicateurs `focus-visible` clavier et barre d'actions mobile fixe
+- **SEO & Données structurées** :
+  - Métadonnées localisées par page (`OpenGraph`, `Twitter Card`, balises `hreflang`)
+  - Graphe **Schema.org JSON-LD** (`Restaurant`, `Menu`, `Review`, `AggregateRating`)
+  - `sitemap.xml` enrichi d'images et `robots.txt` générés dynamiquement
+- **Sécurité & Télémétrie** :
+  - En-têtes de sécurité globaux dans `middleware.ts` (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`, `COOP`/`CORP`)
+  - Endpoint `POST /api/track` durci : liste blanche d'événements, vérification `Content-Type`, limite de taille payload, contrôle `same-origin`, rate limiting par IP et nettoyage anti log-injection
+
+---
+
+## Stack technique
+
+- **Framework** : Next.js 15 (App Router, React 19)
+- **Langage** : TypeScript 5.8
+- **Styles & Animations** : Tailwind CSS 3.4, Framer Motion 12, Lucide React
+- **Tests** : Node.js built-in test runner (`node --test`)
+- **Hébergement** : Netlify (Next.js Runtime)
+
+---
+
+## Démarrage local
+
+Prérequis : **Node.js 20+**
 
 ```bash
 npm install
 npm run dev
 ```
 
-Puis ouvrir `http://localhost:3000`.
+L'application est servie sous le préfixe `/sitewebcouscousbabel` (ex. `http://localhost:3000/sitewebcouscousbabel/fr`).
 
-## Structure utile
+### Scripts disponibles
+
+| Commande | Description |
+| --- | --- |
+| `npm run dev` | Lance le serveur de développement Next.js |
+| `npm run build` | Compile le build de production |
+| `npm run start` | Démarre le serveur Next.js compilé |
+| `npm run lint` | Vérifie la qualité du code avec ESLint |
+| `npm test` | Exécute la suite de tests (`tests/*.test.mjs`) |
+
+---
+
+## Architecture du projet
 
 ```text
 app/
-  [locale]/
+  [locale]/          # Pages multilingues (home, menu, gallery, reviews, contact, about, legal)
+  api/track/         # Endpoint de télémétrie CTA durci
+  robots.ts          # Génération dynamique robots.txt
+  sitemap.ts         # Sitemap multilingue + images
 components/
-  cards/
-  gallery/
-  layout/
-  ui/
+  cards/             # Cartes plats et avis
+  contact/           # Formulaire de contact
+  gallery/           # Grille galerie & lightbox
+  home/              # Accordéon FAQ
+  layout/            # Header, Footer, barre mobile fixe
+  menu/              # Carte interactive, filtres, suggestions du chef
+  reservation/       # Modal et validation du tunnel de réservation 3 étapes
+  reviews/           # Filtrage interactif des avis
+  seo/               # Injection JSON-LD
+  ui/                # Composants réutilisables (CTA, Badge, LocationBlock, LanguageSwitcher…)
 data/
-  business.ts
-  gallery.ts
-  menu.ts
-  reviews.ts
+  business.ts        # Coordonnées, horaires, informations du restaurant
+  faq.ts             # Questions fréquentes
+  gallery.ts         # Photos de la galerie
+  menu.ts            # Catégories, plats, prix et badges
+  reviews.ts         # Avis clients
+  suggestions.ts     # Suggestions du chef et fraîcheur
 lib/
-  i18n/
-  seo.ts
+  contracts/         # Contrats TypeScript (menu, réservation, tunnel, carte, Schema.org)
+  i18n/              # Configuration i18n et dictionnaires fr / en / ar
+  seo/               # Générateurs Schema.org JSON-LD et métadonnées
 public/
-  logo-couscous-babel.svg
-  images/gallery/*.svg
+  images/gallery/    # Photographies culinaires et d'ambiance
+docs/
+  specs/             # Spécifications d'architecture et contrats UX/SEO
+  audit/             # Rapports d'audit UX/accessibilité
+  ops/               # Runbook de supervision production
+tests/               # Suite de tests unitaires et contractuels (node --test)
+netlify.toml         # Configuration de build et redirections Netlify
+middleware.ts        # Routage i18n et en-têtes de sécurité HTTP
 ```
 
-## Modifications rapides
+---
 
-- Menu/prix: `data/menu.ts`
-- Avis fallback: `data/reviews.ts`
-- Infos contact/horaires: `data/business.ts`
-- Traductions: `lib/i18n/dictionaries/*.ts`
-- Galerie: `data/gallery.ts` + `public/images/gallery/`
+## Personnalisation rapide
 
-## Notes production
+- **Carte et tarifs** : `data/menu.ts` et `data/suggestions.ts`
+- **Coordonnées et horaires** : `data/business.ts`
+- **Avis clients** : `data/reviews.ts`
+- **Galerie photos** : `data/gallery.ts` et `public/images/gallery/`
+- **Traductions FR / EN / AR** : `lib/i18n/dictionaries/`
 
-- Le formulaire de contact est un bloc UI a connecter a votre backend email/API.
-- Les liens reseaux et certains contacts sont des placeholders.
+---
 
-## Securite appliquee
+## Déploiement sur Netlify
 
-- Next.js et `eslint-config-next` mis a jour en version corrigee (`15.5.12`).
-- Headers de securite globaux via `middleware.ts`:
-  - Content-Security-Policy
-  - X-Content-Type-Options
-  - X-Frame-Options
-  - Referrer-Policy
-  - Permissions-Policy
-  - X-Permitted-Cross-Domain-Policies
-  - HSTS (si HTTPS detecte)
-- Cookie `locale` avec `HttpOnly`, `SameSite=Lax` et `Secure` en production.
-- Endpoint tracking `/api/track` durci:
-  - validation stricte des evenements
-  - verification `Content-Type: application/json`
-  - limite de taille payload (header + taille reelle lue)
-  - controle d'origine (same-origin)
-  - rate limiting basique par IP
-  - nettoyage de caracteres de controle (anti log injection)
-  - reponses `Cache-Control: no-store`
+Le dépôt inclut un fichier [`netlify.toml`](./netlify.toml) configuré pour le runtime Next.js officiel de Netlify (`publish = ".next"`, `command = "npm run build"`, Node.js 20) ainsi que les redirections depuis la racine (`/`, `/fr`, `/en`, `/ar`, `/robots.txt`, `/sitemap.xml`).
 
+Variables d'environnement recommandées en production :
 
-
-
-  Preview : https://tourmaline-gumption-e9c7ac.netlify.app
+- `NEXT_PUBLIC_SITE_URL` : URL publique du site (ex. `https://couscous-babel.netlify.app`)

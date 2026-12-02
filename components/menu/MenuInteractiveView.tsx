@@ -234,18 +234,10 @@ export function MenuInteractiveView({
     const urlCat = searchParams.get("category") ?? searchParams.get("cat") ?? "all";
     const urlFilter = (searchParams.get("filter") ?? "all") as MenuFilterType;
 
-    if (urlQ !== searchInput) {
-      setSearchInput(urlQ);
-      setDebouncedQuery(urlQ);
-    }
-
-    if (urlCat !== selectedCategory) {
-      setSelectedCategory(urlCat);
-    }
-
-    if (urlFilter !== filterType) {
-      setFilterType(urlFilter);
-    }
+    setSearchInput((prev) => (prev !== urlQ ? urlQ : prev));
+    setDebouncedQuery((prev) => (prev !== urlQ ? urlQ : prev));
+    setSelectedCategory((prev) => (prev !== urlCat ? urlCat : prev));
+    setFilterType((prev) => (prev !== urlFilter ? urlFilter : prev));
   }, [searchParams]);
 
   // Flatten all menu items enriched with category information

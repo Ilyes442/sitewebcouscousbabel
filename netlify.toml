@@ -1,0 +1,59 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[redirects]]
+  from = "/"
+  to = "/sitewebcouscousbabel/fr"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/fr"
+  to = "/sitewebcouscousbabel/fr"
+  status = 302
+
+[[redirects]]
+  from = "/fr/*"
+  to = "/sitewebcouscousbabel/fr/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/en"
+  to = "/sitewebcouscousbabel/en"
+  status = 302
+
+[[redirects]]
+  from = "/en/*"
+  to = "/sitewebcouscousbabel/en/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/ar"
+  to = "/sitewebcouscousbabel/ar"
+  status = 302
+
+[[redirects]]
+  from = "/ar/*"
+  to = "/sitewebcouscousbabel/ar/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/sitewebcouscousbabel/robots.txt"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitewebcouscousbabel/sitemap.xml"
+  status = 302
+  force = true
