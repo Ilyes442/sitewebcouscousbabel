@@ -11,7 +11,7 @@ const buildSecurityHeaders = (request: NextRequest) => {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com",
+    "frame-src 'self' https://www.openstreetmap.org",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https:",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",

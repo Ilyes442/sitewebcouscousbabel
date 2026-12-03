@@ -68,6 +68,7 @@ export function CTAButton({
   return (
     <Link
       href={href}
+      dir={href.startsWith("tel:") ? "ltr" : undefined}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
       onClick={() =>

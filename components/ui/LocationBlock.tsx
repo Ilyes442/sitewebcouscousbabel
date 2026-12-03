@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapPin, Copy, Check, Car, Clock, ExternalLink } from "lucide-react";
 import { businessInfo } from "@/data/business";
 import { CTAButton } from "@/components/ui/CTAButton";
@@ -17,13 +17,32 @@ export function LocationBlock({
 }: LocationBlockProps) {
   const labels = getLocationMapLabels(locale);
   const [copied, setCopied] = useState<boolean>(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const scheduleCopiedReset = () => {
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    setCopied(true);
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2500);
+  };
 
   const handleCopyAddress = async () => {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(businessInfo.address);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
+        scheduleCopiedReset();
         return;
       }
       if (typeof document !== "undefined") {
@@ -37,8 +56,7 @@ export function LocationBlock({
         const ok = document.execCommand("copy");
         document.body.removeChild(textarea);
         if (ok) {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2500);
+          scheduleCopiedReset();
         }
       }
     } catch {
@@ -57,7 +75,10 @@ export function LocationBlock({
           </p>
           <h3 className="text-2xl font-semibold text-sand md:text-3xl">{title}</h3>
           <p className="text-base leading-relaxed text-sand/85">
-            {labels.descriptionPrefix} <strong>{businessInfo.address}</strong>
+            {labels.descriptionPrefix}{" "}
+            <strong>
+              <bdi dir="ltr">{businessInfo.address}</bdi>
+            </strong>
             {labels.descriptionSuffix}
           </p>
 
@@ -77,7 +98,9 @@ export function LocationBlock({
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/25 bg-black/35 px-3.5 py-2.5">
             <div className="flex items-center gap-2 text-sm text-sand/90">
               <MapPin className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-              <span className="font-medium">{businessInfo.address}</span>
+              <span dir="ltr" className="font-medium">
+                {businessInfo.address}
+              </span>
             </div>
             <button
               type="button"
@@ -86,18 +109,13 @@ export function LocationBlock({
               aria-label={labels.copyAddress}
             >
               {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  <span className="text-emerald-300" aria-live="polite">
-                    {labels.addressCopied}
-                  </span>
-                </>
+                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{labels.copyAddress}</span>
-                </>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
+              <span className={copied ? "text-emerald-300" : undefined} aria-live="polite">
+                {copied ? labels.addressCopied : labels.copyAddress}
+              </span>
             </button>
           </div>
 
@@ -122,13 +140,13 @@ export function LocationBlock({
         <div
           role="region"
           aria-label={labels.mapRegionLabel}
-          className="relative flex h-72 sm:h-80 w-full flex-col overflow-hidden rounded-2xl border border-gold/35 bg-[#120E0A] shadow-inner"
+          className="relative flex min-h-[380px] sm:h-[400px] w-full flex-col overflow-hidden rounded-2xl border border-gold/35 bg-[#120E0A] shadow-inner"
         >
           {/* Barre supérieure d'adresse & source OpenStreetMap */}
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-gold/25 bg-black/75 px-3 py-2 backdrop-blur-md">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
-              <span className="text-xs font-semibold tracking-wide text-sand/90">
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+              <span dir="ltr" className="text-xs font-semibold tracking-wide text-sand/90">
                 {COUSCOUS_BABEL_LOCATION.street} • {COUSCOUS_BABEL_LOCATION.postalCode}{" "}
                 {COUSCOUS_BABEL_LOCATION.city}
               </span>
@@ -139,20 +157,20 @@ export function LocationBlock({
           </div>
 
           {/* Carte OpenStreetMap embarquée */}
-          <div className="relative flex-1 overflow-hidden">
+          <div className="relative min-h-[260px] flex-1 overflow-hidden">
             <iframe
               title={labels.mapIframeTitle}
               src={COUSCOUS_BABEL_LOCATION.osmEmbedUrl}
-              className="h-full w-full border-0"
+              className="absolute inset-0 h-full w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              sandbox="allow-scripts allow-same-origin allow-popups"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
           </div>
 
           {/* Barre de pied de carte : Coordonnées GPS & Lien direct OpenStreetMap */}
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-t border-gold/25 bg-black/80 px-3 py-1.5 text-[11px] text-sand/80">
-            <span>
+            <span dir="ltr">
               GPS : {COUSCOUS_BABEL_LOCATION.latitude.toFixed(4)}° N,{" "}
               {COUSCOUS_BABEL_LOCATION.longitude.toFixed(4)}° E
             </span>

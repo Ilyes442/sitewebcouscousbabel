@@ -22,7 +22,7 @@ Conformément à la demande produit (**conserver uniquement OpenStreetMap** et s
 
 1. **Affichage direct de la carte OpenStreetMap (`export/embed.html`) :** `LocationBlock.tsx` affiche directement l'iframe officielle OpenStreetMap centrée sur le `671 Avenue Jean Moulin, 82000 Montauban` (`44.028637, 1.368609`), avec ses contrôles natifs de zoom et déplacement.
 2. **Sécurité CSP (`middleware.ts`) :** La directive `frame-src` autorise explicitement `https://www.openstreetmap.org` et `connect-src` autorise `https://*.tile.openstreetmap.org` et `https://nominatim.openstreetmap.org`, tout en conservant `frame-ancestors 'none'`, `X-Frame-Options: DENY` et `object-src 'none'`.
-3. **Isolation de l'iframe :** Attributs `sandbox="allow-scripts allow-same-origin allow-popups"`, `loading="lazy"`, `referrerPolicy="no-referrer-when-downgrade"`.
+3. **Isolation de l'iframe :** Attributs `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`, `loading="lazy"`, `referrerPolicy="no-referrer-when-downgrade"`.
 4. **Actions rapides & Accessibilité :** Copie d'adresse en 1 clic (`aria-live="polite"`), coordonnées GPS affichées, lien externe direct vers OpenStreetMap et bouton d'itinéraire / appel téléphonique, traduits en FR, EN et AR (support RTL).
 
 ---
@@ -35,7 +35,7 @@ const cspDirectives = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com",
+  "frame-src 'self' https://www.openstreetmap.org",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -86,7 +86,7 @@ export interface LocationBlockProps {
   - Adresse avec bouton de copie en 1 clic (`aria-live="polite"`).
   - CTAs Itinéraire et Appel direct.
 - **Colonne Carte OpenStreetMap (Droite) :**
-  - Conteneur `role="region"` avec `aria-label` traduit (`FR` / `EN` / `AR`), hauteur responsive `h-72 sm:h-80 w-full`.
-  - Bandeau supérieur affichant l'adresse et la source `OpenStreetMap` (sans bouton de bascule vers un autre mode de carte).
-  - Iframe OpenStreetMap officielle avec `loading="lazy"`, `referrerPolicy="no-referrer-when-downgrade"`, `sandbox="allow-scripts allow-same-origin allow-popups"`.
-  - Barre inférieure affichant les coordonnées GPS (`44.0286° N, 1.3686° E`) et le lien direct « Ouvrir sur OpenStreetMap ».
+  - Conteneur `role="region"` avec `aria-label` traduit (`FR` / `EN` / `AR`), hauteur responsive `min-h-[380px] sm:h-[400px] w-full` (avec zone carte `min-h-[260px]` pour éviter l'écrasement sur mobile `375px`).
+  - Bandeau supérieur affichant l'adresse (`dir="ltr"` pour l'intégrité RTL) et la source `OpenStreetMap` (sans bouton de bascule vers un autre mode de carte).
+  - Iframe OpenStreetMap officielle avec `loading="lazy"`, `referrerPolicy="no-referrer-when-downgrade"`, `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`.
+  - Barre inférieure affichant les coordonnées GPS (`44.0286° N, 1.3686° E`, `dir="ltr"`) et le lien direct « Ouvrir sur OpenStreetMap ».

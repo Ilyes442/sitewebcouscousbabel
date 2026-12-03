@@ -54,8 +54,12 @@ test("Security CSP Contract: middleware.ts explicitly defines frame-src and conn
   const middleware = fs.readFileSync(middlewarePath, "utf-8");
 
   assert.ok(
-    middleware.includes("https://www.openstreetmap.org") && middleware.includes("frame-src"),
+    middleware.includes("frame-src 'self' https://www.openstreetmap.org"),
     "middleware.ts must explicitly whitelist https://www.openstreetmap.org in frame-src to prevent default-src fallback sub-frame-error"
+  );
+  assert.ok(
+    !middleware.includes("https://maps.google.com"),
+    "middleware.ts frame-src must not retain legacy Google Maps iframe origins"
   );
   assert.ok(
     middleware.includes("https://*.tile.openstreetmap.org"),
@@ -87,8 +91,8 @@ test("UI Component Contract: LocationBlock.tsx renders OpenStreetMap embed only,
     "LocationBlock.tsx must embed COUSCOUS_BABEL_LOCATION.osmEmbedUrl directly"
   );
   assert.ok(
-    content.includes('sandbox="allow-scripts allow-same-origin allow-popups"'),
-    "OSM iframe must enforce strict sandbox attributes"
+    content.includes('sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"'),
+    "OSM iframe must enforce strict sandbox attributes while allowing outbound OSM attribution links to escape sandbox"
   );
   assert.ok(
     content.includes('loading="lazy"') &&

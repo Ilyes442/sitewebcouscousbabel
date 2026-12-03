@@ -110,9 +110,9 @@ test("Contact Map Embed Contract: LocationBlock renders OpenStreetMap iframe dir
   assert.ok(
     content.includes("src={COUSCOUS_BABEL_LOCATION.osmEmbedUrl}") &&
       content.includes('loading="lazy"') &&
-      content.includes('sandbox="allow-scripts allow-same-origin allow-popups"') &&
+      content.includes('sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"') &&
       content.includes('referrerPolicy="no-referrer-when-downgrade"'),
-    "OSM iframe must render COUSCOUS_BABEL_LOCATION.osmEmbedUrl with lazy loading, sandbox, and strict referrer policy"
+    "OSM iframe must render COUSCOUS_BABEL_LOCATION.osmEmbedUrl with lazy loading, sandbox (with allow-popups-to-escape-sandbox), and strict referrer policy"
   );
 
   // No SVG schematic plan or mode switcher
@@ -137,11 +137,12 @@ test("Contact Map Responsive Contract: Desktop 2-column grid and Mobile 375px st
     "LocationBlock must stack in 1 column on mobile and switch to lg:grid-cols-[1fr_1.25fr] on desktop"
   );
 
-  // Responsive map height: h-72 (288px) on compact mobile, sm:h-80 (320px) on tablet/desktop, full width with overflow-hidden
+  // Responsive map height: min-h-[380px] on mobile with min-h-[260px] iframe area so wrapped bars never crush OSM on 375px screens
   assert.ok(
-    locationContent.includes("h-72 sm:h-80 w-full") &&
+    locationContent.includes("min-h-[380px] sm:h-[400px] w-full") &&
+      locationContent.includes("min-h-[260px]") &&
       locationContent.includes("overflow-hidden rounded-2xl"),
-    "Map viewport container must adapt height responsively (h-72 sm:h-80 w-full) with overflow-hidden"
+    "Map viewport container must provide generous responsive height (min-h-[380px] sm:h-[400px] w-full) and min-h-[260px] iframe area with overflow-hidden"
   );
 
   // Mobile 375px overflow protection on badges, copy address bar, CTA buttons, top bar, and footer bar
@@ -180,6 +181,20 @@ test("Contact Map Accessibility & RTL Parity: Landmarks, ARIA live regions, and 
     "OpenStreetMap iframe must expose a localized accessible title"
   );
 
+  // RTL BiDi isolation for Latin address and GPS coordinates in Arabic locale
+  const ltrMatches = content.match(/dir="ltr"/g) ?? [];
+  assert.ok(
+    ltrMatches.length >= 4,
+    `Address, map header, and GPS coordinates must enforce dir="ltr" isolation for Arabic RTL integrity (found ${ltrMatches.length})`
+  );
+
+  // Phone CTAs preserve LTR digit ordering in RTL
+  const ctaContent = fs.readFileSync(path.join(rootDir, "components/ui/CTAButton.tsx"), "utf-8");
+  assert.ok(
+    ctaContent.includes('dir={href.startsWith("tel:") ? "ltr" : undefined}'),
+    "CTAButton must isolate tel: phone numbers with dir='ltr' in RTL layouts"
+  );
+
   // Copy address polite screen-reader announcement
   assert.ok(
     content.includes('aria-live="polite"'),
@@ -200,10 +215,13 @@ test("Contact Map Accessibility & RTL Parity: Landmarks, ARIA live regions, and 
 
 test("Live HTTP Contact Page Verification: /fr/contact, /en/contact, /ar/contact load with HTTP 200", async () => {
   const locales = ["fr", "en", "ar"];
-  const candidateBaseUrls = [
-    "http://127.0.0.1:3002/sitewebcouscousbabel",
-    "http://127.0.0.1:3000/sitewebcouscousbabel"
-  ];
+  const explicitBaseUrl = process.env.LIVE_TEST_BASE_URL?.replace(/\/$/, "");
+  const candidateBaseUrls = explicitBaseUrl
+    ? [explicitBaseUrl]
+    : [
+        "http://127.0.0.1:3002/sitewebcouscousbabel",
+        "http://127.0.0.1:3000/sitewebcouscousbabel"
+      ];
 
   let activeBaseUrl = null;
   for (const base of candidateBaseUrls) {
@@ -238,5 +256,16 @@ test("Live HTTP Contact Page Verification: /fr/contact, /en/contact, /ar/contact
       html.includes("671 Avenue Jean Moulin, 82000 Montauban"),
       `/${locale}/contact HTML must display the establishment address`
     );
+
+    if (explicitBaseUrl) {
+      assert.ok(
+        html.includes("https://www.openstreetmap.org/export/embed.html"),
+        `/${locale}/contact HTML must embed the OpenStreetMap iframe`
+      );
+      assert.ok(
+        !/plan interactif|interactive-plan|toggleMapMode/i.test(html),
+        `/${locale}/contact HTML must contain zero traces of removed Plan Interactif`
+      );
+    }
   }
 });
