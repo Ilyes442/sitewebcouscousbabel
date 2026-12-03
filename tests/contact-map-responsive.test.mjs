@@ -14,46 +14,15 @@ const jiti = jitiFactory(import.meta.url, { alias: { "@": rootDir } });
 const {
   ALLOWED_MAP_CSP_ORIGINS,
   COUSCOUS_BABEL_LOCATION,
-  MONTAUBAN_MAP_LANDMARKS,
   LOCATION_MAP_DICTIONARY,
-  computeMapZoomScale,
   getLocationMapLabels
 } = jiti("../lib/contracts/location-map.ts");
 
 const { businessInfo } = jiti("../data/business.ts");
 
 // ============================================================================
-// 1. UNIT TESTS: ZOOM SCALE, BOUNDARY CLAMPING & GEOGRAPHIC CONTRACTS
+// 1. UNIT TESTS: GEOGRAPHIC CONTRACTS & MULTILINGUAL LABELS
 // ============================================================================
-
-test("Contact Map Unit: computeMapZoomScale computes accurate scale and clamps boundaries (13..18)", () => {
-  // Default zoom (15) must yield 1.0 scale
-  assert.equal(computeMapZoomScale(15), 1, "Default zoom 15 must return scale 1");
-
-  // Minimum zoom (13) -> 1 + (-2 * 0.18) = 0.64
-  assert.equal(computeMapZoomScale(13), 0.64, "Min zoom 13 must return scale 0.64");
-
-  // Intermediate zooms
-  assert.equal(computeMapZoomScale(14), 0.82, "Zoom 14 must return scale 0.82");
-  assert.equal(computeMapZoomScale(16), 1.18, "Zoom 16 must return scale 1.18");
-  assert.equal(computeMapZoomScale(17), 1.36, "Zoom 17 must return scale 1.36");
-
-  // Maximum zoom (18) -> 1 + (3 * 0.18) = 1.54
-  assert.equal(computeMapZoomScale(18), 1.54, "Max zoom 18 must return scale 1.54");
-
-  // Out-of-bounds lower clamping
-  assert.equal(computeMapZoomScale(12), 0.64, "Zoom below 13 must clamp to 0.64");
-  assert.equal(computeMapZoomScale(0), 0.64, "Zoom 0 must clamp to 0.64");
-  assert.equal(computeMapZoomScale(-5), 0.64, "Negative zoom must clamp to 0.64");
-
-  // Out-of-bounds upper clamping
-  assert.equal(computeMapZoomScale(19), 1.54, "Zoom above 18 must clamp to 1.54");
-  assert.equal(computeMapZoomScale(99), 1.54, "Extreme zoom 99 must clamp to 1.54");
-
-  // Fractional zoom rounding
-  assert.equal(computeMapZoomScale(15.2), 1, "Zoom 15.2 rounds to 15 -> 1");
-  assert.equal(computeMapZoomScale(15.7), 1.18, "Zoom 15.7 rounds to 16 -> 1.18");
-});
 
 test("Contact Map Unit: getLocationMapLabels resolves fr, en, ar and falls back safely on unknown locales", () => {
   const requiredKeys = [
@@ -64,14 +33,8 @@ test("Contact Map Unit: getLocationMapLabels resolves fr, en, ar and falls back 
     "pickupBadge",
     "copyAddress",
     "addressCopied",
-    "zoomIn",
-    "zoomOut",
-    "resetView",
-    "switchToOsm",
-    "switchToPlan",
     "mapRegionLabel",
-    "pinTitle",
-    "pinSubtitle",
+    "mapIframeTitle",
     "openExternalOsm"
   ];
 
@@ -83,6 +46,9 @@ test("Contact Map Unit: getLocationMapLabels resolves fr, en, ar and falls back 
         `Locale '${locale}' must define non-empty string for '${key}'`
       );
     }
+    // Ensure removed Plan Interactif / switcher labels are not present
+    assert.equal("switchToPlan" in labels, false, `Locale '${locale}' must not define switchToPlan`);
+    assert.equal("switchToOsm" in labels, false, `Locale '${locale}' must not define switchToOsm`);
   }
 
   // Verify specific localized distinctions
@@ -96,21 +62,21 @@ test("Contact Map Unit: getLocationMapLabels resolves fr, en, ar and falls back 
   assert.deepEqual(getLocationMapLabels("es"), LOCATION_MAP_DICTIONARY.fr);
 });
 
-test("Contact Map Unit: COUSCOUS_BABEL_LOCATION & MONTAUBAN_MAP_LANDMARKS integrity and alignment", () => {
+test("Contact Map Unit: COUSCOUS_BABEL_LOCATION integrity, OSM bounding box, and CSP origins", () => {
   assert.equal(COUSCOUS_BABEL_LOCATION.address, businessInfo.address);
   assert.equal(COUSCOUS_BABEL_LOCATION.googleMapsDirectionsUrl, businessInfo.mapUrl);
   assert.equal(COUSCOUS_BABEL_LOCATION.latitude, 44.028637);
   assert.equal(COUSCOUS_BABEL_LOCATION.longitude, 1.368609);
 
-  // Bounding box [minLon, minLat, maxLon, maxLat] must enclose restaurant coordinates
+  // Bounding box [minLon, minLat, maxLon, maxLat] must enclose establishment coordinates
   const [minLon, minLat, maxLon, maxLat] = COUSCOUS_BABEL_LOCATION.osmBoundingBox;
   assert.ok(
     minLon < COUSCOUS_BABEL_LOCATION.longitude && COUSCOUS_BABEL_LOCATION.longitude < maxLon,
-    "OSM bounding box longitude range must enclose restaurant longitude"
+    "OSM bounding box longitude range must enclose establishment longitude"
   );
   assert.ok(
     minLat < COUSCOUS_BABEL_LOCATION.latitude && COUSCOUS_BABEL_LOCATION.latitude < maxLat,
-    "OSM bounding box latitude range must enclose restaurant latitude"
+    "OSM bounding box latitude range must enclose establishment latitude"
   );
 
   // Embed URL must use official OpenStreetMap export and never legacy maps.google.com output=embed
@@ -122,19 +88,10 @@ test("Contact Map Unit: COUSCOUS_BABEL_LOCATION & MONTAUBAN_MAP_LANDMARKS integr
     !COUSCOUS_BABEL_LOCATION.osmEmbedUrl.includes("output=embed"),
     "OSM embed URL must not use legacy Google output=embed parameter"
   );
-
-  // Landmarks validation across all 3 locales and viewport coordinates
-  assert.ok(MONTAUBAN_MAP_LANDMARKS.length >= 5, "Must define at least 5 topographic landmarks");
-  for (const landmark of MONTAUBAN_MAP_LANDMARKS) {
-    assert.ok(landmark.xPercent >= 0 && landmark.xPercent <= 100, `Landmark ${landmark.id} xPercent in 0..100`);
-    assert.ok(landmark.yPercent >= 0 && landmark.yPercent <= 100, `Landmark ${landmark.id} yPercent in 0..100`);
-    for (const locale of ["fr", "en", "ar"]) {
-      assert.ok(
-        landmark.label[locale] && landmark.label[locale].trim().length > 0,
-        `Landmark ${landmark.id} must have translation for ${locale}`
-      );
-    }
-  }
+  assert.ok(
+    COUSCOUS_BABEL_LOCATION.osmExternalUrl.startsWith("https://www.openstreetmap.org/"),
+    "OSM external URL must point to https://www.openstreetmap.org/"
+  );
 
   // CSP Origins whitelist contract
   assert.ok(ALLOWED_MAP_CSP_ORIGINS.frameSrc.includes("https://www.openstreetmap.org"));
@@ -142,33 +99,26 @@ test("Contact Map Unit: COUSCOUS_BABEL_LOCATION & MONTAUBAN_MAP_LANDMARKS integr
 });
 
 // ============================================================================
-// 2. INITIAL LOAD & SUB-FRAME-ERROR ERADICATION TESTS
+// 2. OPENSTREETMAP-ONLY EMBED CONTRACT (NO PLAN INTERACTIF)
 // ============================================================================
 
-test("Contact Map Loading Contract: Initial render uses inline vector plan without blocking third-party iframe", () => {
+test("Contact Map Embed Contract: LocationBlock renders OpenStreetMap iframe directly without mode switcher", () => {
   const locationPath = path.join(rootDir, "components/ui/LocationBlock.tsx");
   const content = fs.readFileSync(locationPath, "utf-8");
 
-  // Default state must be interactive-plan so zero external iframe loads on initial page render
+  // Direct OpenStreetMap iframe with sandbox, lazy loading, and referrer policy
   assert.ok(
-    content.includes('useState<MapRenderMode>("interactive-plan")'),
-    "LocationBlock must default to 'interactive-plan' mode on initial load to guarantee 0 sub-frame-error"
-  );
-
-  // Automatic fallback to vector plan if embed iframe encounters any network/CSP error
-  assert.ok(
-    content.includes('renderMode === "interactive-plan" || embedError') &&
-      content.includes("onError={() => setEmbedError(true)}"),
-    "LocationBlock must automatically fall back to interactive vector plan if iframe triggers onError"
-  );
-
-  // Optional OSM iframe must be lazy-loaded and sandboxed
-  assert.ok(
-    content.includes('loading="lazy"') &&
+    content.includes("src={COUSCOUS_BABEL_LOCATION.osmEmbedUrl}") &&
+      content.includes('loading="lazy"') &&
       content.includes('sandbox="allow-scripts allow-same-origin allow-popups"') &&
       content.includes('referrerPolicy="no-referrer-when-downgrade"'),
-    "Optional OSM iframe must enforce lazy loading, sandbox, and strict referrer policy"
+    "OSM iframe must render COUSCOUS_BABEL_LOCATION.osmEmbedUrl with lazy loading, sandbox, and strict referrer policy"
   );
+
+  // No SVG schematic plan or mode switcher
+  assert.ok(!content.includes("<svg"), "LocationBlock must not embed a custom SVG schematic map");
+  assert.ok(!content.includes("toggleMapMode"), "LocationBlock must not include a map mode switcher");
+  assert.ok(!content.includes("interactive-plan"), "LocationBlock must not reference interactive-plan mode");
 });
 
 // ============================================================================
@@ -194,18 +144,11 @@ test("Contact Map Responsive Contract: Desktop 2-column grid and Mobile 375px st
     "Map viewport container must adapt height responsively (h-72 sm:h-80 w-full) with overflow-hidden"
   );
 
-  // Mobile 375px overflow protection on badges, copy address bar, CTA buttons, and footer bar
+  // Mobile 375px overflow protection on badges, copy address bar, CTA buttons, top bar, and footer bar
   const flexWrapMatches = locationContent.match(/flex-wrap/g) ?? [];
   assert.ok(
     flexWrapMatches.length >= 4,
-    "Badges, copy-address bar, CTA buttons, and map status footer must use flex-wrap to prevent horizontal overflow on 375px screens"
-  );
-
-  // SVG vector map uses responsive viewBox="0 0 600 320" and h-full w-full object-cover
-  assert.ok(
-    locationContent.includes('viewBox="0 0 600 320"') &&
-      locationContent.includes("h-full w-full select-none object-cover"),
-    "Vector map SVG must scale proportionally via viewBox='0 0 600 320'"
+    "Badges, copy-address bar, CTA buttons, and map status bars must use flex-wrap to prevent horizontal overflow on 375px screens"
   );
 
   // Contact page passes locale prop to LocationBlock and uses responsive container padding (px-4 md:px-6)
@@ -231,10 +174,10 @@ test("Contact Map Accessibility & RTL Parity: Landmarks, ARIA live regions, and 
     "Map container must expose role='region' with localized aria-label"
   );
 
-  // Interactive pin aria-expanded state
+  // Iframe exposes localized title
   assert.ok(
-    content.includes("aria-expanded={isPinOpen}") && content.includes("aria-label={labels.pinTitle}"),
-    "Interactive restaurant pin must expose aria-expanded and localized aria-label"
+    content.includes("title={labels.mapIframeTitle}"),
+    "OpenStreetMap iframe must expose a localized accessible title"
   );
 
   // Copy address polite screen-reader announcement
@@ -243,11 +186,11 @@ test("Contact Map Accessibility & RTL Parity: Landmarks, ARIA live regions, and 
     "Copy address confirmation must announce politely via aria-live='polite'"
   );
 
-  // Keyboard focus-visible rings (WCAG 2.4.7) across all interactive controls
+  // Keyboard focus-visible rings (WCAG 2.4.7) across interactive controls (copy address + open external OSM link)
   const focusRingMatches = content.match(/focus-visible:ring-2 focus-visible:ring-amber-400/g) ?? [];
   assert.ok(
-    focusRingMatches.length >= 7,
-    `All 7 interactive map controls must enforce focus-visible:ring-amber-400 (found ${focusRingMatches.length})`
+    focusRingMatches.length >= 2,
+    `Interactive controls must enforce focus-visible:ring-amber-400 (found ${focusRingMatches.length})`
   );
 });
 
@@ -286,14 +229,14 @@ test("Live HTTP Contact Page Verification: /fr/contact, /en/contact, /ar/contact
 
     const csp = res.headers.get("content-security-policy") ?? "";
     assert.ok(
-      csp.includes("default-src 'self'"),
-      `/${locale}/contact response must include Content-Security-Policy header`
+      csp.includes("default-src 'self'") && csp.includes("https://www.openstreetmap.org"),
+      `/${locale}/contact response must include Content-Security-Policy header allowing OpenStreetMap`
     );
 
     const html = await res.text();
     assert.ok(
       html.includes("671 Avenue Jean Moulin, 82000 Montauban"),
-      `/${locale}/contact HTML must display the restaurant address`
+      `/${locale}/contact HTML must display the establishment address`
     );
   }
 });

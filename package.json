@@ -1,6 +1,7 @@
 {
   "name": "couscous-babel",
   "version": "1.0.0",
+  "description": "Site web pour un traiteur oriental artisanal (Couscous Babel, Montauban) — commande de plats et plateaux à emporter, réservations et événements.",
   "private": true,
   "scripts": {
     "dev": "next dev",

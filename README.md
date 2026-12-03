@@ -5,9 +5,18 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Netlify](https://img.shields.io/badge/Hosted_on-Netlify-00C7B7?logo=netlify&logoColor=white)](https://couscous-babel.netlify.app)
 
-Site vitrine et commande à emporter pour **Couscous Babel**, restaurant oriental artisanal à Montauban (671 Avenue Jean Moulin).
+Site web conçu pour un **traiteur oriental artisanal** (**Couscous Babel**, situé à Montauban — 671 Avenue Jean Moulin) : vitrine culinaire, commande de plats et plateaux à emporter (couscous, tajines, pastillas, pâtisseries orientales), et réservations sur commande pour repas familiaux et événements.
 
 **Démo en ligne :** [https://couscous-babel.netlify.app](https://couscous-babel.netlify.app)
+
+---
+
+## À propos du projet
+
+Ce dépôt héberge le site web officiel d'un **traiteur** spécialisé dans la cuisine orientale artisanale à Montauban :
+- **Commande de plats & plateaux à emporter** : consultation de la carte complète avec filtres, préparation d'un plateau de sélection et précommande pour les spécialités mijotées.
+- **Événements & grandes tablées** : tunnel de réservation / demande sur mesure en 3 étapes adapté aux repas de famille, réceptions et événements professionnels.
+- **Expérience multilingue (FR / EN / AR)** : interface traduite en français, anglais et arabe (avec mise en page RTL complète).
 
 ---
 
@@ -19,7 +28,7 @@ Site vitrine et commande à emporter pour **Couscous Babel**, restaurant orienta
   - Tunnel de réservation en 3 étapes (modal accessible, validation multilingue et export Google Calendar)
   - Galerie culinaire (`/[locale]/gallery`) avec lightbox
   - Avis clients (`/[locale]/reviews`) avec filtrage interactif
-  - Contact & localisation (`/[locale]/contact`) avec carte vectorielle interactive non bloquante et formulaire de commande
+  - Contact & localisation (`/[locale]/contact`) avec carte OpenStreetMap intégrée (conforme CSP), copie d'adresse en 1 clic, lien d'itinéraire et formulaire de commande
   - À propos (`/[locale]/about`) et Mentions légales / RGPD (`/[locale]/legal`)
 - **Internationalisation (FR / EN / AR)** :
   - Détection automatique de la langue navigateur via `middleware.ts`
@@ -91,7 +100,7 @@ components/
   seo/               # Injection JSON-LD
   ui/                # Composants réutilisables (CTA, Badge, LocationBlock, LanguageSwitcher…)
 data/
-  business.ts        # Coordonnées, horaires, informations du restaurant
+  business.ts        # Coordonnées, horaires, informations du traiteur
   faq.ts             # Questions fréquentes
   gallery.ts         # Photos de la galerie
   menu.ts            # Catégories, plats, prix et badges
