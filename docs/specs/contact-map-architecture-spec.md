@@ -1,6 +1,6 @@
 # 📐 Spécification Architecturale & Diagnostic Technique : Résolution du `sub-frame-error` sur `LocationBlock.tsx` et Intégration OpenStreetMap
 
-**Projet :** Couscous Babel (`/var/www/repos/sitewebcouscousbabel`)  
+**Projet :** Couscous Babel (`<APP_DIR>`)  
 **Statut :** Validé — Mode OpenStreetMap uniquement (conforme CSP)
 
 ---

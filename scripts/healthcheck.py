@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 LOG_DIR = Path("/var/log/site-couscous")
 LOG_FILE = LOG_DIR / "health.log"
-PUBLIC_DIR = Path("/var/www/repos/sitewebcouscousbabel/public")
+PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
 HEALTH_JSON_PUBLIC = PUBLIC_DIR / "health.json"
 HEALTH_JSON_LOG = LOG_DIR / "health.json"
 

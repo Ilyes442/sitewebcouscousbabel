@@ -20,7 +20,9 @@ pnpm-debug.log*
 dev-server*.log
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # vercel & netlify
 .vercel

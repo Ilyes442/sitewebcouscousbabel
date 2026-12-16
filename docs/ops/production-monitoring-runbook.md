@@ -12,9 +12,9 @@ Ce document consigne les procédures d'exploitation, de surveillance, de diagnos
 - **Reverse Proxy** : Nginx (port 80 / 443).
 - **Routage Nginx** :
   - `location /sitewebcouscousbabel` → Proxy vers `http://127.0.0.1:3002`.
-  - `location /images/gallery/` → Alias direct `/var/www/repos/sitewebcouscousbabel/public/images/gallery/`.
-  - `location = /logo-couscous-babel.svg` → Alias `/var/www/repos/sitewebcouscousbabel/public/logo-couscous-babel.svg`.
-  - `location = /motif-flower.svg` → Alias `/var/www/repos/sitewebcouscousbabel/public/motif-flower.svg`.
+  - `location /images/gallery/` → Alias direct `<APP_DIR>/public/images/gallery/`.
+  - `location = /logo-couscous-babel.svg` → Alias `<APP_DIR>/public/logo-couscous-babel.svg`.
+  - `location = /motif-flower.svg` → Alias `<APP_DIR>/public/motif-flower.svg`.
 
 ---
 
@@ -70,13 +70,13 @@ journalctl --user -u site-couscous-monitor.service -n 30 --no-pager
 Deux sondes sont disponibles :
 1. **Sonde Shell complète (`scripts/monitor-production.sh`)** :
    ```bash
-   /var/www/repos/sitewebcouscousbabel/scripts/monitor-production.sh
+   <APP_DIR>/scripts/monitor-production.sh
    ```
 2. **Sonde Python avec auto-récupération et export JSON (`scripts/healthcheck.py`)** :
    ```bash
-   /var/www/repos/sitewebcouscousbabel/scripts/healthcheck.py --check-once --json
+   <APP_DIR>/scripts/healthcheck.py --check-once --json
    ```
-   - Export d'état temps réel : `/var/log/site-couscous/health.json` et `/var/www/repos/sitewebcouscousbabel/public/health.json`
+   - Export d'état temps réel : `/var/log/site-couscous/health.json` et `<APP_DIR>/public/health.json`
    - Journal d'audit continu : `/var/log/site-couscous/health.log`
    - Rotation automatique des logs : `/etc/logrotate.d/site-couscous` (rotation hebdomadaire, 4 semaines d'historique compressé).
    - Auto-recovery intégré : si `site-couscous.service` ou l'amont Next.js est indisponible, la sonde déclenche un redémarrage automatique et consigne l'incident.
@@ -111,7 +111,7 @@ Pour garantir le zéro-downtime ou limiter l'interruption au strict minimum :
 
 1. **Sauvegarder le build actuel** :
    ```bash
-   cd /var/www/repos/sitewebcouscousbabel
+   cd <APP_DIR>
    cp -a .next /tmp/next-backup-$(date +%s)
    ```
 2. **Mettre à jour le code et lancer les tests** :
@@ -142,8 +142,8 @@ En cas d'anomalie critique constatée post-déploiement :
 Si une sauvegarde `.next` a été effectuée dans `/tmp/next-backup-*` :
 ```bash
 systemctl stop site-couscous.service
-rm -rf /var/www/repos/sitewebcouscousbabel/.next
-cp -a /tmp/next-backup-<TIMESTAMP> /var/www/repos/sitewebcouscousbabel/.next
+rm -rf <APP_DIR>/.next
+cp -a /tmp/next-backup-<TIMESTAMP> <APP_DIR>/.next
 systemctl start site-couscous.service
 ./scripts/monitor-production.sh
 ```
@@ -151,7 +151,7 @@ systemctl start site-couscous.service
 ### Scénario B : Régression code ou dysfonctionnement fonctionnel
 1. Identifier le commit stable précédent :
    ```bash
-   cd /var/www/repos/sitewebcouscousbabel
+   cd <APP_DIR>
    git log --oneline -n 5
    ```
 2. Revenir au commit sain :
@@ -178,4 +178,4 @@ systemctl start site-couscous.service
 | `502 Bad Gateway` sur `/sitewebcouscousbabel` | Next.js arrêté sur le port 3002 | `systemctl status site-couscous`, vérifier `journalctl -u site-couscous -n 30`, puis `systemctl restart site-couscous` |
 | `Could not find a production build in the '.next' directory` | Démarrage lancé alors que `.next` est absent ou en cours de compilation | Lancer `npm run build` puis `systemctl restart site-couscous` |
 | Saturation mémoire / OOM kill | Fuite mémoire ou pic de requêtes | Vérifier la RAM (`free -h`), vérifier `systemctl show -p MemoryCurrent site-couscous`, redémarrer le service |
-| Échec d'accès aux images `/images/gallery/` | Alias Nginx manquant ou permissions | Vérifier les droits sur `/var/www/repos/sitewebcouscousbabel/public/` et tester `nginx -t` |
+| Échec d'accès aux images `/images/gallery/` | Alias Nginx manquant ou permissions | Vérifier les droits sur `<APP_DIR>/public/` et tester `nginx -t` |

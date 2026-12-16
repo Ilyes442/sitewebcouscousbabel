@@ -168,7 +168,7 @@ Dans `next.config.ts`, l'option `images.unoptimized: true` est activ√©e pour pr√
 - **Directives de cache statique pour la galerie et les m√©dias :**
   ```nginx
   location /sitewebcouscousbabel/images/ {
-      alias /var/www/repos/sitewebcouscousbabel/public/images/;
+      alias <APP_DIR>/public/images/;
       expires 30d;
       add_header Cache-Control "public, max-age=2592000, immutable";
       etag on;
@@ -177,7 +177,7 @@ Dans `next.config.ts`, l'option `images.unoptimized: true` est activ√©e pour pr√
   }
 
   location /images/ {
-      alias /var/www/repos/sitewebcouscousbabel/public/images/;
+      alias <APP_DIR>/public/images/;
       expires 30d;
       add_header Cache-Control "public, max-age=2592000, immutable";
       etag on;

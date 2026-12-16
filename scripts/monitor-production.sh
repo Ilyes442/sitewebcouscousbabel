@@ -147,8 +147,9 @@ done
 
 # 7. Operational Health Manifest & Log Export
 log_info "7. Updating Health Manifest & Telemetry Export..."
-if [ -f "/var/www/repos/sitewebcouscousbabel/scripts/healthcheck.py" ]; then
-  /usr/bin/python3 /var/www/repos/sitewebcouscousbabel/scripts/healthcheck.py --check-once || true
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -f "${SCRIPT_DIR}/healthcheck.py" ]; then
+  /usr/bin/python3 "${SCRIPT_DIR}/healthcheck.py" --check-once || true
   log_pass "Health manifest updated in /var/log/site-couscous/health.json"
 fi
 

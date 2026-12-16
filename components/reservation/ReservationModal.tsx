@@ -48,7 +48,7 @@ const labels = {
     zoneTerrace: "Terrasse Chauffée",
     zonePrivate: "Salon Intimiste",
     name: "Nom & Prénom",
-    namePlaceholder: "Ilyes Ben...",
+    namePlaceholder: "Karim Ben...",
     phone: "Numéro de téléphone",
     phonePlaceholder: "06 12 34 56 78",
     email: "Adresse e-mail (facultatif)",
